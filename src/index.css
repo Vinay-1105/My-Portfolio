@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --accent: #FF5A00;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Hide default cursor only on larger desktop screens with hover support */
+  @media (min-width: 1024px) and (hover: hover) {
+    body {
+      cursor: none;
+    }
+    a, button, select, input, textarea, [role="button"], .project-row, .theme-toggle {
+      cursor: none;
+    }
+  }
+
+  body {
+    @apply transition-colors duration-300;
+  }
+}
+
+/* Custom Cursor Styles */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background-color 0.2s;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out, width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+}
+
+/* Hover States for Follower */
+.custom-cursor-follower.hovered {
+  width: 80px;
+  height: 80px;
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.custom-cursor-follower.hovered::after {
+  content: 'VIEW';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #ffffff;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.custom-cursor.hovered {
+  opacity: 0; /* Hide the center dot when expanded */
+}
+
+/* Text Mask Reveal Scroll Utilities */
+.clip-path-reveal {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  transition: clip-path 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.clip-path-hidden {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
+}
+
+/* Hairline Grid Overlay */
+.grid-hairlines {
+  background-size: 25% 100%;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+}
+
+.dark .grid-hairlines {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Typewriter blinking cursor */
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.typewriter-cursor::after {
+  content: '|';
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s step-start infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-white dark:bg-black;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-black dark:bg-white;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-accent dark:bg-accent;
+}
+
+/* Structured Dividers */
+.hairline-b {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.hairline-t {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.hairline-l {
+  border-left: 1px solid rgba(0, 0, 0, 0.1);
+}
+.hairline-r {
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.dark .hairline-b {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.dark .hairline-t {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.dark .hairline-l {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+.dark .hairline-r {
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Background Watermark Layout Detail */
+.watermark-text {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.03);
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.02em;
+}
+
+.dark .watermark-text {
+  color: rgba(255, 255, 255, 0.02);
+}
+

@@ -1,0 +1,150 @@
+import React, { useRef, useEffect, useState } from 'react';
+import { motion, useMotionValue, useTransform, animate, useInView } from 'framer-motion';
+
+interface SkillItem {
+  category: string;
+  name: string;
+  percentage: number;
+}
+
+const skillsData: SkillItem[] = [
+  { category: 'DEVELOPMENT', name: 'React / Next.js / TypeScript', percentage: 90 },
+  { category: 'DEVELOPMENT', name: 'Tailwind CSS / Vanilla CSS', percentage: 95 },
+  { category: 'ANIMATION', name: 'Framer Motion / GSAP / Canvas', percentage: 85 },
+  { category: 'DESIGN', name: 'UI/UX / Typography / Layout Design', percentage: 80 },
+  { category: 'BACKEND', name: 'Node.js / Express / REST APIs', percentage: 70 },
+  { category: 'WORKFLOW', name: 'Git / CI-CD / Build Tools', percentage: 85 },
+];
+
+const secondaryTags = [
+  'JavaScript ES6+', 'HTML5 Semantic Layout', 'PostgreSQL', 'GraphQL',
+  'Figma Systems', 'SEO Best Practices', 'Web Performance Opt',
+  'Responsive Design', 'A11y Accessibility', 'Docker Basics'
+];
+
+// Helper percentage count-up component synced with scroll-reveal
+const SkillPercentage: React.FC<{ value: number }> = ({ value }) => {
+  const count = useMotionValue(0);
+  const rounded = useTransform(count, (latest) => Math.round(latest));
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
+  const [displayValue, setDisplayValue] = useState(0);
+
+  useEffect(() => {
+    if (isInView) {
+      const controls = animate(count, value, {
+        duration: 1.5,
+        ease: [0.16, 1, 0.3, 1],
+      });
+      return controls.stop;
+    }
+  }, [isInView, count, value]);
+
+  useEffect(() => {
+    return rounded.on('change', (v) => setDisplayValue(v));
+  }, [rounded]);
+
+  return <span ref={ref}>{displayValue}%</span>;
+};
+
+export const Skills: React.FC = () => {
+  return (
+    <section
+      id="skills"
+      className="relative py-16 md:py-24 w-full px-6 md:px-12 hairline-b scroll-mt-24 bg-white dark:bg-black"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        {/* Left Column - Section Header */}
+        <div className="lg:col-span-4 flex flex-col justify-between">
+          <div>
+            <div className="font-mono text-xs font-bold text-accent tracking-widest uppercase mb-4">
+              03 / SKILLS
+            </div>
+            <h2 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tightest leading-none text-black dark:text-white">
+              TECHNICAL<br />CAPACITY
+            </h2>
+          </div>
+          <div className="hidden lg:block font-mono text-[10px] text-black/45 dark:text-white/45 tracking-widest mt-8">
+            01 / INTERFACE OPTIMIZATION
+          </div>
+        </div>
+
+        {/* Right Column - Table & Tag Cloud */}
+        <div className="lg:col-span-8 space-y-12">
+          {/* Skills Table */}
+          <div className="border-t border-black/10 dark:border-white/10">
+            {/* Table Header */}
+            <div className="grid grid-cols-12 py-3 px-2 font-mono text-[9px] text-black/55 dark:text-white/55 tracking-widest uppercase">
+              <div className="col-span-3">CATEGORY</div>
+              <div className="col-span-6">SKILL / PLATFORM</div>
+              <div className="col-span-3 text-right">PROFICIENCY</div>
+            </div>
+
+            {/* Table Body */}
+            <div>
+              {skillsData.map((skill, index) => (
+                <div
+                  key={index}
+                  className="grid grid-cols-12 items-center py-6 px-2 border-t border-black/10 dark:border-white/10 group relative overflow-hidden"
+                >
+                  {/* Hover background highlight */}
+                  <div className="absolute inset-0 bg-neutral-50/50 dark:bg-neutral-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10" />
+
+                  {/* Category */}
+                  <div className="col-span-3 font-mono text-xs text-black/55 dark:text-white/55">
+                    {skill.category}
+                  </div>
+
+                  {/* Skill Name & Underline Progress */}
+                  <div className="col-span-6 pr-4">
+                    <div className="font-sans text-sm md:text-base font-medium text-black dark:text-white mb-2">
+                      {skill.name}
+                    </div>
+                    {/* Animated Underline Progress Bar (Flat, thin) */}
+                    <div className="h-[2px] bg-black/5 dark:bg-white/5 w-full relative">
+                      <motion.div
+                        className="absolute h-full bg-accent left-0 top-0"
+                        initial={{ width: 0 }}
+                        whileInView={{ width: `${skill.percentage}%` }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: index * 0.05 }}
+                      />
+                    </div>
+                  </div>
+
+                  {/* Dynamic Percentage */}
+                  <div className="col-span-3 text-right font-mono text-xl md:text-2xl font-bold text-black dark:text-white">
+                    <SkillPercentage value={skill.percentage} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Secondary Tags Cloud */}
+          <div>
+            <h4 className="font-mono text-xs font-semibold tracking-widest text-black/65 dark:text-white/65 uppercase mb-4">
+              ADDITIONAL TECHNOLOGIES & CONCEPTS
+            </h4>
+            <div className="flex flex-wrap gap-2.5">
+              {secondaryTags.map((tag, index) => (
+                <motion.span
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: index * 0.03 }}
+                  className="px-3 py-1.5 border border-black/10 dark:border-white/10 text-xs text-black/75 dark:text-white/75 font-mono uppercase bg-white dark:bg-black transition-colors hover:border-accent hover:text-accent"
+                >
+                  {tag}
+                </motion.span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Skills;
