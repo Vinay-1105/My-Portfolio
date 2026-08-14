@@ -4,10 +4,10 @@ import { Tilt } from './Tilt';
 
 export const About: React.FC = () => {
   const cardData = [
-    { title: 'LOCATION', value: '[City, Country]', desc: 'Working with clients globally in remote or hybrid settings.' },
-    { title: 'EDUCATION', value: '[Degree / Specialization]', desc: 'Focusing on Computer Science and human-computer interaction.' },
-    { title: 'CORE FOCUS', value: '[Design Systems & Creative Code]', desc: 'Engineering pixel-perfect components with rich micro-animations.' },
-    { title: 'LONG-TERM GOAL', value: '[Bridging Code & Design]', desc: 'Fusing engineering discipline with editorial aesthetic.' },
+    { title: 'LOCATION', value: 'Pune, Maharashtra', desc: 'Available to work remotely or hybrid.' },
+    { title: 'EDUCATION', value: 'B.Tech - CSE (Cloud Computing & Automation)', desc: 'Focusing on Computer Science and human-computer interaction.' },
+    { title: 'CORE FOCUS', value: 'Cloud Computing & Full Stack Development', desc: 'Engineering pixel-perfect components with rich micro-animations.' },
+    { title: 'LONG-TERM GOAL', value: 'Aspiring to be a Cloud Engineer', desc: 'Building robust, scalable infrastructure on AWS' },
   ];
 
   return (
@@ -41,7 +41,9 @@ export const About: React.FC = () => {
               viewport={{ once: true, margin: '-10%' }}
               transition={{ duration: 0.8 }}
             >
-              [I am a designer-engineer who views code as a layout medium. My work is informed by Swiss design guidelines: strict grid alignments, intentional typographic hierarchy, high-contrast layouts, and purpose-built interactions. Every line of code, like every pixel on a page, is designed to communicate rather than decorate.]
+              I am a final-year Computer Science student specializing in Cloud Computing and Automation, passionate about building scalable, production-ready systems on AWS.
+              My journey into tech started with simple curiosity: how do complex systems actually work under the hood? Diving deep into that question turned curiosity into a passion for full-stack engineering and cloud architecture.
+              My core tech stack is Full Stack Development, Cloud Computing, Java, Python, SQL.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
@@ -50,7 +52,8 @@ export const About: React.FC = () => {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="text-base md:text-lg text-black/60 dark:text-white/60"
             >
-              [With expertise in React, TypeScript, and modern animation engines like Framer Motion and GSAP, I collaborate with digital brands, design agencies, and startups to build high-performance, interactive, and visually stunning web interfaces. I focus on creating clean systems that are maintainable, accessible, and run at 60fps.]
+              Recently, I had the opportunity to work as a Software Development Intern at Dragonfruit AI, where I contributed to application features, debugged issues and also worked along with the team on practical application problems.
+              Alongside my industry experience, I have demonstrated strong problem-solving skills in competitive environments, securing 1st place in the Android Club's Hackathon and 3rd place at IIT Indore for developing a facial recognition system.
             </motion.p>
           </div>
 
