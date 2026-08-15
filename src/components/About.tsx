@@ -6,7 +6,7 @@ export const About: React.FC = () => {
   const cardData = [
     { title: 'LOCATION', value: 'Pune, Maharashtra', desc: 'Available to work remotely or hybrid.' },
     { title: 'EDUCATION', value: 'B.Tech - CSE (Cloud Computing & Automation)', desc: 'Focusing on Computer Science and human-computer interaction.' },
-    { title: 'CORE FOCUS', value: 'Cloud Computing & Full Stack Development', desc: 'Engineering pixel-perfect components with rich micro-animations.' },
+    { title: 'CORE FOCUS', value: 'Cloud Computing & Full Stack Development', desc: 'Building reliable, end-to-end applications.' },
     { title: 'LONG-TERM GOAL', value: 'Aspiring to be a Cloud Engineer', desc: 'Building robust, scalable infrastructure on AWS' },
   ];
 
@@ -82,7 +82,7 @@ export const About: React.FC = () => {
           {/* Decorative Bottom Quote / Layout Grid Marker to fill space */}
           <div className="pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
             <blockquote className="font-mono text-[10px] text-black/55 dark:text-white/55 max-w-md italic uppercase">
-              "Simplify to the point of clarity, but not to the point of emptiness." — Swiss Axiom
+              "Simple things should be simple, complex things should be possible." — Alan Kay
             </blockquote>
             <div className="font-mono text-[9px] text-accent font-bold tracking-widest uppercase">
               [ GRID SYSTEM : REF_02A // LAYER_02 ]
