@@ -81,14 +81,14 @@ export const Skills: React.FC = () => {
         {/* Right Column - Table & Tag Cloud */}
         <div className="lg:col-span-8 space-y-10">
           {/* Category Filter Tabs */}
-          <div className="flex flex-wrap gap-2 pb-2">
+          <div className="flex flex-wrap gap-2.5 pb-2">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase transition-all border ${activeCategory === cat
+                className={`px-3.5 py-2 font-mono text-xs md:text-sm font-bold tracking-widest uppercase transition-all border ${activeCategory === cat
                   ? 'bg-accent text-white border-accent'
-                  : 'border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white'
+                  : 'border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white'
                   }`}
                 data-cursor="view"
               >
@@ -100,7 +100,7 @@ export const Skills: React.FC = () => {
           {/* Skills Table */}
           <div className="border-t border-black/10 dark:border-white/10">
             {/* Table Header */}
-            <div className="grid grid-cols-12 py-3 px-2 font-mono text-[9px] text-black/55 dark:text-white/55 tracking-widest uppercase">
+            <div className="grid grid-cols-12 py-3 px-2 font-mono text-xs text-black/60 dark:text-white/60 tracking-widest uppercase font-bold">
               <div className="col-span-3">CATEGORY</div>
               <div className="col-span-6">SKILL / PLATFORM</div>
               <div className="col-span-3 text-right">PROFICIENCY</div>
@@ -117,13 +117,13 @@ export const Skills: React.FC = () => {
                   <div className="absolute inset-0 bg-neutral-50/50 dark:bg-neutral-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10" />
 
                   {/* Category */}
-                  <div className="col-span-3 font-mono text-xs text-black/55 dark:text-white/55">
+                  <div className="col-span-3 font-mono text-sm font-semibold text-black/70 dark:text-white/70">
                     {skill.category}
                   </div>
 
                   {/* Skill Name & Underline Progress */}
                   <div className="col-span-6 pr-4">
-                    <div className="font-sans text-sm md:text-base font-medium text-black dark:text-white mb-2">
+                    <div className="font-sans text-base md:text-lg font-semibold text-black dark:text-white mb-2">
                       {skill.name}
                     </div>
                     {/* Animated Underline Progress Bar (Flat, thin) */}
@@ -149,7 +149,7 @@ export const Skills: React.FC = () => {
 
           {/* Secondary Tags Cloud */}
           <div>
-            <h4 className="font-mono text-xs font-semibold tracking-widest text-black/65 dark:text-white/65 uppercase mb-4">
+            <h4 className="font-mono text-xs md:text-sm font-bold tracking-widest text-black/70 dark:text-white/70 uppercase mb-4">
               ADDITIONAL TECHNOLOGIES & CONCEPTS
             </h4>
             <div className="flex flex-wrap gap-2.5">
@@ -159,8 +159,8 @@ export const Skills: React.FC = () => {
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.03 }}
-                  className="px-3 py-1.5 border border-black/10 dark:border-white/10 text-xs text-black/75 dark:text-white/75 font-mono uppercase bg-white dark:bg-black transition-colors hover:border-accent hover:text-accent"
+                  transition={{ delay: index * 0.03 }}
+                  className="px-3.5 py-1.5 border border-black/15 dark:border-white/15 text-xs md:text-sm font-mono font-medium text-black/80 dark:text-white/80 uppercase bg-transparent"
                 >
                   {tag}
                 </motion.span>
