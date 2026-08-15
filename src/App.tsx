@@ -15,7 +15,7 @@ export const App: React.FC = () => {
     if (typeof window !== 'undefined') {
       const savedTheme = localStorage.getItem('theme') as 'light' | 'dark';
       if (savedTheme) return savedTheme;
-      
+
       const systemPreference = window.matchMedia('(prefers-color-scheme: dark)').matches;
       return systemPreference ? 'dark' : 'light';
     }
@@ -104,7 +104,7 @@ export const App: React.FC = () => {
             {/* Loader bottom metadata */}
             <div className="flex justify-between items-end text-[9px] tracking-widest uppercase border-t border-white/10 pt-6 text-white/50">
               <span>© 2026</span>
-              <span>[A.G.] ARCHIVE</span>
+              <span>[V.G] ARCHIVE</span>
             </div>
           </motion.div>
         )}

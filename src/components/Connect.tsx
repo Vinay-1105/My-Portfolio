@@ -9,10 +9,10 @@ interface SocialLink {
 }
 
 const socialLinks: SocialLink[] = [
-  { name: 'GITHUB', url: 'https://github.com' },
-  { name: 'LINKEDIN', url: 'https://linkedin.com' },
-  { name: 'TWITTER', url: 'https://twitter.com' },
-  { name: 'FIGMA', url: 'https://figma.com' },
+  { name: 'GITHUB', url: 'https://github.com/Vinay-1105' },
+  { name: 'LINKEDIN', url: 'https://www.linkedin.com/in/vinay-gore-b2832328a/' },
+  { name: 'LEETCODE', url: 'https://leetcode.com/u/Vinay_1112/' },
+  { name: 'INSTAGRAM', url: 'https://www.instagram.com/vinaygore_/' },
 ];
 
 export const Connect: React.FC = () => {
@@ -88,7 +88,7 @@ export const Connect: React.FC = () => {
         {/* Footer info */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center font-mono text-[10px] uppercase text-black/45 dark:text-white/45 tracking-widest space-y-4 md:space-y-0 pt-12">
           <div>
-            © 2026 [YOUR NAME] — ALL RIGHTS RESERVED.
+            © 2026 Vinay Gore — ALL RIGHTS RESERVED.
           </div>
           <div className="flex space-x-6">
             <span>SWISS EDITORIAL FRAMEWORK</span>

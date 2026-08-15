@@ -138,7 +138,7 @@ export const Hero: React.FC = () => {
         {/* Bio & Actions */}
         <div className="p-6 md:p-8 flex flex-col justify-between space-y-6 md:col-span-3 lg:col-span-2 border-b md:border-b-0 md:border-r border-black/10 dark:border-white/10">
           <p className="text-black/75 dark:text-white/75 text-sm sm:text-base font-light max-w-md leading-relaxed">
-            [A clean, punchy one-sentence summary of your professional essence. Keep it minimal, highly structured, and confident.]
+            I’m a software engineer building end-to-end web applications and deploying scalable, automated cloud systems on AWS.
           </p>
           <div className="flex flex-wrap gap-4">
             <Magnetic>
