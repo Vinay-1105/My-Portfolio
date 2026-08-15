@@ -24,9 +24,9 @@ export const Connect: React.FC = () => {
       {/* Structural grid line overlay */}
       <div className="absolute inset-0 pointer-events-none grid-hairlines opacity-10" />
 
-      {/* Coordinate Watermark Overlay (Basel, Switzerland coordinates - birthplace of Swiss style) */}
+      {/* Coordinate Watermark Overlay (Pune, MH India coordinates) */}
       <div className="absolute right-6 bottom-28 watermark-text opacity-[0.03] dark:opacity-[0.015] text-[7vw] font-mono select-none pointer-events-none z-0">
-        47°33'N 7°35'E
+        18°31'N 73°51'E
       </div>
 
       {/* Main Closing Section */}

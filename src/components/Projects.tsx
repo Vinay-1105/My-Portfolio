@@ -18,26 +18,26 @@ interface Project {
 const projectsData: Project[] = [
   {
     num: '01',
-    title: 'THE EDITORIAL HUB',
-    category: 'WEB PLATFORM / NEXT.JS',
-    description: '[A luxury design magazine showcasing interactive stories, editorial typography, and performance optimizations. Engineered with full layout modularity.]',
-    tags: ['React', 'Next.js', 'Framer Motion', 'Tailwind'],
+    title: 'ExigentCX',
+    category: 'Full Stack Web Application',
+    description: 'ExigentCX is a two-sided marketplace that connects companies with fractional CXOs (part-time C-suite executives, like a fractional CFO or CTO), so businesses that do not need or cannot afford a full-time executive can still access that expertise.',
+    tags: ['React.jsx', 'Node.js', 'PostgreSQL', 'Tailwind'],
     image: editorialImg,
   },
   {
     num: '02',
-    title: 'QUANTUM DATA INDEX',
-    category: 'DASHBOARD / D3.JS',
-    description: '[High-frequency financial visualization index. Custom Canvas animations, complex math nodes, and sub-millisecond refresh rates.]',
-    tags: ['TypeScript', 'D3.js', 'Canvas API', 'Webpack'],
+    title: 'Potato Disease Classification',
+    category: 'Convolution Neural Network (CNN), Deep Learning',
+    description: ' Built and trained a CNN model in a 5-member team to classify potato leaf images as Healthy, Early Blight, or Late Blight, achieving 90.94% validation accuracy on the PlantVillage dataset.',
+    tags: ['Python', 'TensorFlow', 'Keras', 'CNN', 'Streamlit'],
     image: dataVizImg,
   },
   {
     num: '03',
-    title: 'AXIS TYPE SYSTEM',
-    category: 'DESIGN SYSTEM / BRANDING',
-    description: '[An open-source variable font testing playground and design guidelines. Fusing CSS custom properties with fluid typography structures.]',
-    tags: ['Branding', 'Typography', 'Figma API', 'Vite'],
+    title: 'VendyGo',
+    category: 'Full-Stack Web Application',
+    description: 'VendyGo - Join India’s most advanced vendor ecosystem. Trade surplus inventory, participate in cooperative buying, and connect with thousands of verified vendors across the country.',
+    tags: ['React.jsx', 'Tailwind CSS', 'Node.js', 'MongoDB', 'Netlify'],
     image: designSystemImg,
   },
 ];
@@ -87,7 +87,7 @@ export const Projects: React.FC = () => {
             04 / PROJECTS
           </div>
           <h2 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tightest leading-none text-black dark:text-white">
-            SELECTED<br />CREATIONS
+            MY<br />WORKS
           </h2>
         </div>
         <div className="font-mono text-[10px] text-black/55 dark:text-white/55 tracking-wider uppercase mt-4 md:mt-0">
@@ -117,6 +117,19 @@ export const Projects: React.FC = () => {
               <span className="inline-block font-mono text-[9px] tracking-widest text-black/45 dark:text-white/45 uppercase mt-2">
                 {project.category}
               </span>
+
+              {/* Mobile Inline Image Thumbnail Preview */}
+              <div className="block lg:hidden mt-4 w-full h-48 overflow-hidden border border-black/10 dark:border-white/10 relative">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover grayscale contrast-125"
+                  loading="lazy"
+                />
+                <div className="absolute bottom-2 right-2 bg-black/70 text-white font-mono text-[8px] px-2 py-1 uppercase tracking-widest">
+                  TAP FOR CASE STUDY
+                </div>
+              </div>
             </div>
 
             {/* Project Description */}
@@ -222,11 +235,11 @@ export const Projects: React.FC = () => {
                 <div className="border-t border-b border-black/10 dark:border-white/10 py-6 space-y-4">
                   <div className="grid grid-cols-3 font-mono text-[10px] tracking-wider text-black/55 dark:text-white/55">
                     <span>ROLE</span>
-                    <span className="col-span-2 text-black dark:text-white font-bold">[LEAD INTERFACE ENGINEER]</span>
+                    <span className="col-span-2 text-black dark:text-white font-bold">[]</span>
                   </div>
                   <div className="grid grid-cols-3 font-mono text-[10px] tracking-wider text-black/55 dark:text-white/55">
                     <span>TIMELINE</span>
-                    <span className="col-span-2 text-black dark:text-white font-bold">[12 WEEKS COMPLETED]</span>
+                    <span className="col-span-2 text-black dark:text-white font-bold">[]</span>
                   </div>
                   <div className="grid grid-cols-3 font-mono text-[10px] tracking-wider text-black/55 dark:text-white/55">
                     <span>TECHNOLOGIES</span>

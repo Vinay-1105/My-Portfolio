@@ -8,18 +8,19 @@ interface SkillItem {
 }
 
 const skillsData: SkillItem[] = [
-  { category: 'DEVELOPMENT', name: 'React / Next.js / TypeScript', percentage: 90 },
-  { category: 'DEVELOPMENT', name: 'Tailwind CSS / Vanilla CSS', percentage: 95 },
-  { category: 'ANIMATION', name: 'Framer Motion / GSAP / Canvas', percentage: 85 },
-  { category: 'DESIGN', name: 'UI/UX / Typography / Layout Design', percentage: 80 },
-  { category: 'BACKEND', name: 'Node.js / Express / REST APIs', percentage: 70 },
-  { category: 'WORKFLOW', name: 'Git / CI-CD / Build Tools', percentage: 85 },
+  { category: 'LANGUAGES', name: 'Python, Java, Javascript (ES6+), HTML/CSS', percentage: 90 },
+  { category: 'FRONTEND', name: 'React.jsx, Tailwind CSS, Redux', percentage: 90 },
+  { category: 'BACKEND', name: 'Node.js, Express.js', percentage: 70 },
+  { category: 'DATA/ML', name: 'TensorFlow, Keras, Pandas, NumPy, OpenCV', percentage: 75 },
+  { category: 'DATABASES', name: 'PostgreSQL, MongoDB, SQL', percentage: 70 },
+  { category: 'DESIGN', name: 'UI-UX, Typography, Framer Motion, Canvas', percentage: 80 },
+  { category: 'CLOUD & TOOLS', name: 'Git, GitHub, AWS', percentage: 85 },
 ];
 
 const secondaryTags = [
-  'JavaScript ES6+', 'HTML5 Semantic Layout', 'PostgreSQL', 'GraphQL',
+  'JavaScript ES6+', 'HTML5 Semantic Layout', 'MySQL',
   'Figma Systems', 'SEO Best Practices', 'Web Performance Opt',
-  'Responsive Design', 'A11y Accessibility', 'Docker Basics'
+  'Responsive Design', 'Docker Basics', 'REST APIs', 'Blender'
 ];
 
 // Helper percentage count-up component synced with scroll-reveal
@@ -48,6 +49,14 @@ const SkillPercentage: React.FC<{ value: number }> = ({ value }) => {
 };
 
 export const Skills: React.FC = () => {
+  const [activeCategory, setActiveCategory] = useState<string>('ALL');
+
+  const categories = ['ALL', 'DEVELOPMENT', 'BACKEND', 'ANIMATION', 'DESIGN', 'WORKFLOW'];
+
+  const filteredSkills = activeCategory === 'ALL'
+    ? skillsData
+    : skillsData.filter((s) => s.category === activeCategory);
+
   return (
     <section
       id="skills"
@@ -70,7 +79,24 @@ export const Skills: React.FC = () => {
         </div>
 
         {/* Right Column - Table & Tag Cloud */}
-        <div className="lg:col-span-8 space-y-12">
+        <div className="lg:col-span-8 space-y-10">
+          {/* Category Filter Tabs */}
+          <div className="flex flex-wrap gap-2 pb-2">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase transition-all border ${activeCategory === cat
+                  ? 'bg-accent text-white border-accent'
+                  : 'border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white'
+                  }`}
+                data-cursor="view"
+              >
+                [{cat}]
+              </button>
+            ))}
+          </div>
+
           {/* Skills Table */}
           <div className="border-t border-black/10 dark:border-white/10">
             {/* Table Header */}
@@ -82,10 +108,10 @@ export const Skills: React.FC = () => {
 
             {/* Table Body */}
             <div>
-              {skillsData.map((skill, index) => (
+              {filteredSkills.map((skill, index) => (
                 <div
-                  key={index}
-                  className="grid grid-cols-12 items-center py-6 px-2 border-t border-black/10 dark:border-white/10 group relative overflow-hidden"
+                  key={`${skill.name}-${index}`}
+                  className="grid grid-cols-12 items-center py-6 px-2 border-t border-black/10 dark:border-white/10 group relative overflow-hidden transition-colors"
                 >
                   {/* Hover background highlight */}
                   <div className="absolute inset-0 bg-neutral-50/50 dark:bg-neutral-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10" />

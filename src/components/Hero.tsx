@@ -29,20 +29,20 @@ const CountUp: React.FC<{ value: number; suffix?: string }> = ({ value, suffix =
   return <span ref={ref}>{displayValue}{suffix}</span>;
 };
 
+const ROLES = ['[CREATIVE DEVELOPER]', '[UI ARCHITECT]', '[DESIGN ENGINEER]'];
+const TYPING_SPEED = 100;
+const DELETING_SPEED = 50;
+const PAUSE_DURATION = 1500;
+
 export const Hero: React.FC = () => {
   const [roleIndex, setRoleIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
-  const roles = ['[CREATIVE DEVELOPER]', '[UI ARCHITECT]', '[DESIGN ENGINEER]'];
-  const TYPING_SPEED = 100;
-  const DELETING_SPEED = 50;
-  const PAUSE_DURATION = 1500;
-
   // Typewriter effect loop
   useEffect(() => {
     let timer: any;
-    const activeRole = roles[roleIndex];
+    const activeRole = ROLES[roleIndex];
 
     if (isDeleting) {
       timer = setTimeout(() => {
@@ -58,7 +58,7 @@ export const Hero: React.FC = () => {
       timer = setTimeout(() => setIsDeleting(true), PAUSE_DURATION);
     } else if (isDeleting && currentText === '') {
       setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % roles.length);
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
     }
 
     return () => clearTimeout(timer);
@@ -114,7 +114,7 @@ export const Hero: React.FC = () => {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="w-full font-display text-6xl sm:text-8xl md:text-[9.5rem] font-bold tracking-tightest leading-[0.82] text-black dark:text-white uppercase select-none text-left"
+          className="w-full font-display text-[13vw] sm:text-7xl md:text-8xl lg:text-[9.5rem] font-bold tracking-tightest leading-[0.82] text-black dark:text-white uppercase select-none text-left"
         >
           {nameLetters.map((char, index) => (
             <span

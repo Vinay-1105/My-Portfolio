@@ -22,7 +22,12 @@ export const App: React.FC = () => {
     return 'light';
   });
 
-  const [showLoader, setShowLoader] = useState(true);
+  const [showLoader, setShowLoader] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return !sessionStorage.getItem('hasSeenIntro');
+    }
+    return true;
+  });
   const [counter, setCounter] = useState(0);
 
   useEffect(() => {
@@ -50,6 +55,8 @@ export const App: React.FC = () => {
 
   // Loader counter simulation
   useEffect(() => {
+    if (!showLoader) return;
+
     const end = 100;
     const duration = 1200; // 1.2 seconds for intro
     const startTime = performance.now();
@@ -65,12 +72,13 @@ export const App: React.FC = () => {
       } else {
         setTimeout(() => {
           setShowLoader(false);
+          sessionStorage.setItem('hasSeenIntro', 'true');
         }, 200);
       }
     };
 
     requestAnimationFrame(animateLoader);
-  }, []);
+  }, [showLoader]);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));

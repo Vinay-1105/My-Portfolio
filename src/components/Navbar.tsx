@@ -162,15 +162,14 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
             </button>
           </div>
 
-          {/* Animated Orange Swoosh Arrow (Top-Right Nav Area Accent) */}
-          <div className="hidden lg:block absolute right-48 top-1/2 -translate-y-1/2 pointer-events-none">
+          {/* Animated Orange Swoosh Arrow (Top-Right Nav Area Accent - display on extra large screens) */}
+          <div className="hidden xl:block absolute -right-2 top-1/2 -translate-y-1/2 pointer-events-none opacity-80">
             <svg
               width="45"
               height="20"
               viewBox="0 0 45 20"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-              className="opacity-90"
             >
               <motion.path
                 d="M2 18C12 14 26 6 42 2M42 2L32 3M42 2L39 12"
@@ -215,7 +214,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: '-100%' }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 w-full h-full bg-white dark:bg-black z-40 flex flex-col justify-between px-6 py-8 md:px-12 md:py-12"
+            className="fixed inset-0 w-full h-full bg-white dark:bg-black z-40 flex flex-col justify-between px-6 py-8 md:px-12 md:py-12 overflow-y-auto"
           >
             {/* Top Row matching navbar layout */}
             <div className="flex justify-between items-center py-6">
