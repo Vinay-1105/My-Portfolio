@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X, Clock } from 'lucide-react';
 
 import editorialImg from '../assets/project_editorial_mockup.png';
-import dataVizImg from '../assets/project_data_viz.png';
-import designSystemImg from '../assets/project_design_system.png';
 import nanoBananaImg from '../assets/project_nano_banana.jpg';
+import potatoDiseaseImg from '../assets/project_potato_disease.jpg';
+import vendygoImg from '../assets/project_vendygo.png';
 
 interface Project {
   num: string;
@@ -57,7 +57,7 @@ export const projectsData: Project[] = [
     category: 'Convolution Neural Network (CNN), Deep Learning',
     description: 'Built and trained a CNN model in a 5-member team to classify potato leaf images as Healthy, Early Blight, or Late Blight, achieving 90.94% validation accuracy on the PlantVillage dataset.',
     tags: ['Python', 'TensorFlow', 'Keras', 'CNN', 'Streamlit'],
-    image: dataVizImg,
+    image: potatoDiseaseImg,
     role: 'ML / Deep Learning Engineer',
     timeline: '2025',
     githubUrl: 'https://github.com/Vinay-1105',
@@ -71,7 +71,7 @@ export const projectsData: Project[] = [
     category: 'Full-Stack Web Application',
     description: 'VendyGo — Join India’s most advanced vendor ecosystem. Trade surplus inventory, participate in cooperative buying, and connect with thousands of verified vendors across the country.',
     tags: ['React.js', 'Tailwind CSS', 'Node.js', 'MongoDB'],
-    image: designSystemImg,
+    image: vendygoImg,
     role: 'Lead Full-Stack Engineer',
     timeline: '2026 — IN DEVELOPMENT',
     isWip: true,
