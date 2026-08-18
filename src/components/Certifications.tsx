@@ -9,6 +9,7 @@ interface Certification {
   issuer: string;
   date: string;
   id: string;
+  verifyUrl?: string;
 }
 
 const certificationsData: Certification[] = [
@@ -18,6 +19,7 @@ const certificationsData: Certification[] = [
     issuer: 'GOOGLE',
     date: 'JAN 2026',
     id: 'GITS-101',
+    verifyUrl: 'https://coursera.org/verify/your-google-cert-id',
   },
   {
     num: '02',
@@ -25,6 +27,7 @@ const certificationsData: Certification[] = [
     issuer: 'University Of Michigan',
     date: 'NOV 2025',
     id: 'UoM-AML-202',
+    verifyUrl: 'https://coursera.org/verify/your-umich-cert-id',
   },
   {
     num: '03',
@@ -32,6 +35,7 @@ const certificationsData: Certification[] = [
     issuer: 'Udemy',
     date: 'AUG 2025',
     id: 'Udemy-FSW-88',
+    verifyUrl: 'https://ude.my/your-udemy-cert-id',
   },
   {
     num: '04',
@@ -39,6 +43,7 @@ const certificationsData: Certification[] = [
     issuer: 'NPTEL',
     date: 'FEB 2025',
     id: 'NPTEL-ICD-202',
+    verifyUrl: 'https://nptel.ac.in/noc/Ecertificate/?q=your-nptel-id',
   },
 ];
 
@@ -158,7 +163,7 @@ export const Certifications: React.FC = () => {
                 className="absolute top-6 right-6 p-2.5 text-black dark:text-white hover:text-accent dark:hover:text-accent transition-colors font-mono text-xs font-bold uppercase flex items-center cursor-pointer"
                 aria-label="Close details"
               >
-                <X size={18} className="mr-1" /> [ESC]
+                <X size={18} className="mr-1" />
               </button>
 
               {/* Verified Header Badge */}
@@ -203,20 +208,12 @@ export const Certifications: React.FC = () => {
               </div>
 
               {/* Actions */}
-              <div className="flex space-x-4">
-                <a
-                  href="https://github.com/Vinay-1105"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 py-3.5 bg-accent text-white font-mono text-xs md:text-sm font-bold tracking-widest text-center uppercase hover:bg-accent-hover transition-colors flex items-center justify-center cursor-pointer"
-                >
-                  VERIFY ONLINE <ArrowUpRight size={16} className="ml-1.5" />
-                </a>
+              <div className="pt-2">
                 <button
                   onClick={() => setVerifiedCert(null)}
-                  className="px-6 py-3.5 border border-black dark:border-white text-black dark:text-white font-mono text-xs md:text-sm font-bold tracking-widest uppercase hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors cursor-pointer"
+                  className="w-full py-3.5 bg-black dark:bg-white text-white dark:text-black font-mono text-xs md:text-sm font-bold tracking-widest uppercase hover:bg-accent dark:hover:bg-accent dark:hover:text-white transition-colors cursor-pointer flex items-center justify-center"
                 >
-                  CLOSE
+                  CLOSE CREDENTIAL VIEW
                 </button>
               </div>
             </motion.div>

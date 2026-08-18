@@ -19,14 +19,14 @@ export const About: React.FC = () => {
         {/* Left Column: Numbered Header */}
         <div className="lg:col-span-4 flex flex-col justify-between">
           <div>
-            <div className="font-mono text-xs font-bold text-accent tracking-widest uppercase mb-4">
+            <div className="font-mono text-sm font-extrabold text-accent tracking-widest uppercase mb-4">
               02 / ABOUT ME
             </div>
-            <h2 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tightest leading-none text-black dark:text-white">
+            <h2 className="font-display text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
               THE<br />ESSENCE
             </h2>
           </div>
-          <div className="hidden lg:block font-mono text-[10px] text-black/45 dark:text-white/45 tracking-widest mt-8 uppercase">
+          <div className="hidden lg:block font-mono text-xs font-semibold text-black/60 dark:text-white/60 tracking-widest mt-8 uppercase">
             SWISS DESIGN / LESS IS MORE
           </div>
         </div>
@@ -34,7 +34,7 @@ export const About: React.FC = () => {
         {/* Right Column: Bio Paragraphs, Info Cards & Fill Quote */}
         <div className="lg:col-span-8 flex flex-col space-y-12 md:space-y-16">
           {/* Bio Text */}
-          <div className="space-y-6 md:space-y-8 font-sans text-lg md:text-xl font-light text-black/80 dark:text-white/80 leading-relaxed">
+          <div className="space-y-6 md:space-y-8 font-sans text-xl md:text-2xl font-normal text-black/85 dark:text-white/85 leading-relaxed">
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -50,7 +50,7 @@ export const About: React.FC = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-10%' }}
               transition={{ duration: 0.8, delay: 0.15 }}
-              className="text-base md:text-lg text-black/60 dark:text-white/60"
+              className="text-base md:text-lg text-black/75 dark:text-white/75"
             >
               Recently, I had the opportunity to work as a Software Development Intern at Dragonfruit AI, where I contributed to application features, debugged issues and also worked along with the team on practical application problems.
               Alongside my industry experience, I have demonstrated strong problem-solving skills in competitive environments, securing 1st place in the Android Club's Hackathon and 3rd place at IIT Indore for developing a facial recognition system.
@@ -62,17 +62,17 @@ export const About: React.FC = () => {
             {cardData.map((card, index) => (
               <Tilt
                 key={index}
-                className="p-6 border-r border-b border-black/10 dark:border-white/10 flex flex-col justify-between min-h-[160px] bg-neutral-50/50 dark:bg-neutral-900/10 cursor-pointer"
+                className="p-6 md:p-8 border-r border-b border-black/10 dark:border-white/10 flex flex-col justify-between min-h-[180px] bg-neutral-50/50 dark:bg-neutral-900/10 cursor-pointer"
               >
                 <div>
-                  <span className="font-mono text-[9px] font-bold tracking-widest text-accent uppercase">
+                  <span className="font-mono text-xs md:text-sm font-extrabold tracking-widest text-accent uppercase">
                     {card.title}
                   </span>
-                  <h3 className="font-display text-lg font-semibold text-black dark:text-white tracking-wide mt-2">
+                  <h3 className="font-display text-xl font-bold text-black dark:text-white tracking-wide mt-2">
                     {card.value}
                   </h3>
                 </div>
-                <p className="font-sans text-xs text-black/65 dark:text-white/65 leading-relaxed mt-4">
+                <p className="font-sans text-xs md:text-sm text-black/75 dark:text-white/75 leading-relaxed mt-4 font-normal">
                   {card.desc}
                 </p>
               </Tilt>
@@ -81,10 +81,10 @@ export const About: React.FC = () => {
 
           {/* Decorative Bottom Quote / Layout Grid Marker to fill space */}
           <div className="pt-8 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row justify-between items-start sm:items-center space-y-4 sm:space-y-0">
-            <blockquote className="font-mono text-[10px] text-black/55 dark:text-white/55 max-w-md italic uppercase">
+            <blockquote className="font-mono text-xs md:text-sm text-black/70 dark:text-white/70 max-w-md italic uppercase font-medium">
               "Simple things should be simple, complex things should be possible." — Alan Kay
             </blockquote>
-            <div className="font-mono text-[9px] text-accent font-bold tracking-widest uppercase">
+            <div className="font-mono text-xs text-accent font-extrabold tracking-widest uppercase">
               [ GRID SYSTEM : REF_02A // LAYER_02 ]
             </div>
           </div>

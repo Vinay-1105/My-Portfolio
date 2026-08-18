@@ -94,10 +94,10 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
           {/* Logo / Initials */}
           <button
             onClick={() => scrollToSection('home')}
-            className="font-mono text-lg font-bold tracking-widest text-black dark:text-white"
+            className="font-mono text-xl font-extrabold tracking-widest text-black dark:text-white hover:text-accent transition-colors"
             data-cursor="view"
           >
-            [A.G.]
+            [V.G.]
           </button>
 
           {/* Desktop Nav Items & Theme Toggle */}
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                 <button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="relative group py-1 flex items-center font-mono text-xs font-semibold tracking-wider text-black dark:text-white uppercase transition-colors"
+                  className="relative group py-1 flex items-center font-mono text-sm font-bold tracking-wider text-black dark:text-white uppercase transition-colors"
                   data-cursor="view"
                 >
                   <AnimatePresence>

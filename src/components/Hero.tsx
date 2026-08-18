@@ -29,7 +29,7 @@ const CountUp: React.FC<{ value: number; suffix?: string }> = ({ value, suffix =
   return <span ref={ref}>{displayValue}{suffix}</span>;
 };
 
-const ROLES = ['[CREATIVE DEVELOPER]', '[UI ARCHITECT]', '[DESIGN ENGINEER]'];
+const ROLES = ['[FULL-STACK ENGINEER]', '[CLOUD ARCHITECT]', '[ML DEVELOPER]'];
 const TYPING_SPEED = 100;
 const DELETING_SPEED = 50;
 const PAUSE_DURATION = 1500;
@@ -64,13 +64,13 @@ export const Hero: React.FC = () => {
     return () => clearTimeout(timer);
   }, [currentText, isDeleting, roleIndex]);
 
-  const nameLetters = Array.from("HI, I'M [YOUR NAME]");
+  const nameLetters = Array.from("HI, I'M VINAY GORE");
 
   const containerVariants = {
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: 0.05,
+        staggerChildren: 0.04,
       },
     },
   };
@@ -96,14 +96,14 @@ export const Hero: React.FC = () => {
 
       {/* Top Banner Row */}
       <div className="relative z-10 w-full px-6 md:px-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-6 hairline-b">
-        <div className="flex items-center bg-accent text-white px-3 py-1.5 font-mono text-[10px] font-bold tracking-widest uppercase">
-          <span className="flex h-2 w-2 relative mr-2">
+        <div className="flex items-center bg-accent text-white px-3.5 py-1.5 font-mono text-xs md:text-sm font-bold tracking-widest uppercase">
+          <span className="flex h-2.5 w-2.5 relative mr-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
           </span>
           AVAILABLE FOR PROJECTS
         </div>
-        <div className="font-mono text-xs font-semibold tracking-widest text-black/65 dark:text-white/65 uppercase typewriter-cursor whitespace-normal break-words max-w-full sm:max-w-[50%] text-left sm:text-right">
+        <div className="font-mono text-xs md:text-sm font-bold tracking-widest text-black/75 dark:text-white/75 uppercase typewriter-cursor whitespace-normal break-words max-w-full sm:max-w-[50%] text-left sm:text-right">
           ROLE: {currentText}
         </div>
       </div>
@@ -114,7 +114,7 @@ export const Hero: React.FC = () => {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="w-full font-display text-[13vw] sm:text-7xl md:text-8xl lg:text-[9.5rem] font-bold tracking-tightest leading-[0.82] text-black dark:text-white uppercase select-none text-left"
+          className="w-full font-display text-[12vw] sm:text-7xl md:text-8xl lg:text-[9rem] font-black tracking-tightest leading-[0.82] text-black dark:text-white uppercase select-none text-left"
         >
           {nameLetters.map((char, index) => (
             <span
@@ -137,23 +137,23 @@ export const Hero: React.FC = () => {
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 w-full hairline-t font-sans bg-white dark:bg-black">
         {/* Bio & Actions */}
         <div className="p-6 md:p-8 flex flex-col justify-between space-y-6 md:col-span-3 lg:col-span-2 border-b md:border-b-0 md:border-r border-black/10 dark:border-white/10">
-          <p className="text-black/75 dark:text-white/75 text-sm sm:text-base font-light max-w-md leading-relaxed">
+          <p className="text-black/85 dark:text-white/85 text-base sm:text-lg font-normal max-w-md leading-relaxed">
             I’m a software engineer building end-to-end web applications and deploying scalable, automated cloud systems on AWS.
           </p>
           <div className="flex flex-wrap gap-4">
             <Magnetic>
               <button
                 onClick={() => document.getElementById('connect')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-6 py-3 bg-accent text-white font-mono text-xs uppercase tracking-wider font-semibold transition-all hover:bg-accent-hover active:bg-accent-dark flex items-center"
+                className="px-7 py-3.5 bg-accent text-white font-mono text-xs md:text-sm uppercase tracking-wider font-bold transition-all hover:bg-accent-hover active:bg-accent-dark flex items-center cursor-pointer"
                 data-cursor="view"
               >
-                CONNECT <ArrowUpRight size={14} className="ml-1.5" />
+                CONNECT <ArrowUpRight size={16} className="ml-1.5" />
               </button>
             </Magnetic>
             <Magnetic>
               <button
                 onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-6 py-3 border border-black dark:border-white text-black dark:text-white font-mono text-xs uppercase tracking-wider font-semibold transition-colors hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black"
+                className="px-7 py-3.5 border border-black dark:border-white text-black dark:text-white font-mono text-xs md:text-sm uppercase tracking-wider font-bold transition-colors hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black cursor-pointer"
                 data-cursor="view"
               >
                 VIEW PROJECTS
@@ -177,7 +177,7 @@ export const Hero: React.FC = () => {
               />
             </div>
             {/* Index detail label */}
-            <span className="absolute -top-2.5 -left-2.5 font-mono text-[8px] bg-accent text-white px-1.5 py-0.5 tracking-wider">
+            <span className="absolute -top-2.5 -left-2.5 font-mono text-[9px] font-bold bg-accent text-white px-2 py-0.5 tracking-wider">
               PORTRAIT_01
             </span>
           </div>
@@ -185,27 +185,27 @@ export const Hero: React.FC = () => {
 
         {/* Statistic Item 1 */}
         <div className="p-6 md:p-8 flex flex-col justify-center border-b md:border-b-0 md:border-r border-black/10 dark:border-white/10 md:col-span-1 lg:col-span-1">
-          <div className="font-mono text-[9px] uppercase tracking-widest text-black/55 dark:text-white/55 mb-2">
+          <div className="font-mono text-xs uppercase font-bold tracking-widest text-black/60 dark:text-white/60 mb-2">
             01 / YEARS ACTIVE
           </div>
-          <div className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white">
+          <div className="font-mono text-4xl md:text-5xl lg:text-6xl font-extrabold text-black dark:text-white">
             <CountUp value={5} suffix="+" />
           </div>
-          <p className="font-sans text-[10px] text-black/55 dark:text-white/55 mt-2 uppercase tracking-wide leading-relaxed">
-            Designing & developing interfaces globally.
+          <p className="font-sans text-xs text-black/65 dark:text-white/65 mt-2 uppercase tracking-wide leading-relaxed font-medium">
+            Designing & developing software systems.
           </p>
         </div>
 
         {/* Statistic Item 2 */}
         <div className="p-6 md:p-8 flex flex-col justify-center border-black/10 dark:border-white/10 md:col-span-1 lg:col-span-1">
-          <div className="font-mono text-[9px] uppercase tracking-widest text-black/55 dark:text-white/55 mb-2">
+          <div className="font-mono text-xs uppercase font-bold tracking-widest text-black/60 dark:text-white/60 mb-2">
             02 / COMPLETED PROJECTS
           </div>
-          <div className="font-mono text-4xl md:text-5xl lg:text-6xl font-bold text-black dark:text-white">
+          <div className="font-mono text-4xl md:text-5xl lg:text-6xl font-extrabold text-black dark:text-white">
             <CountUp value={20} suffix="+" />
           </div>
-          <p className="font-sans text-[10px] text-black/55 dark:text-white/55 mt-2 uppercase tracking-wide leading-relaxed">
-            Delivering clean coding systems and layout design.
+          <p className="font-sans text-xs text-black/65 dark:text-white/65 mt-2 uppercase tracking-wide leading-relaxed font-medium">
+            Delivering clean code & full-stack web applications.
           </p>
         </div>
       </div>
