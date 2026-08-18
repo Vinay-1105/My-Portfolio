@@ -91,7 +91,7 @@ export const Skills: React.FC = () => {
                   }`}
                 data-cursor="view"
               >
-                [{cat}]
+                {cat}
               </button>
             ))}
           </div>
