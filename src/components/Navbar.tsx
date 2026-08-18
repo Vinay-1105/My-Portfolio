@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
 import resumePdf from '../assets/Vinay_Resume_3.pdf';
+import logoSvg from '../assets/vite.svg';
 
 interface NavItem {
   label: string;
@@ -25,74 +26,65 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
+      if (window.scrollY > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
 
-    // Intersection Observer to track active section
-    const observerOptions = {
-      root: null,
-      rootMargin: '-30% 0px -60% 0px', // Trigger when section occupies the middle of the viewport
-      threshold: 0,
-    };
+      // Dynamic Section Highlighting based on scroll position
+      const sections = navItems.map((item) => item.id);
+      const scrollPosition = window.scrollY + 200;
 
-    const observerCallback = (entries: IntersectionObserverEntry[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
+      for (let i = sections.length - 1; i >= 0; i--) {
+        const section = document.getElementById(sections[i]);
+        if (section && section.offsetTop <= scrollPosition) {
+          setActiveSection(sections[i]);
+          break;
         }
-      });
+      }
     };
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-    navItems.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    });
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
-    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (id: string) => {
-    setIsMobileMenuOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start',
-      });
-    }
-  };
-
-  // Prevent scroll when mobile menu is open
+  // Prevent background body scroll when mobile drawer is active
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
     } else {
       document.body.style.overflow = '';
     }
-    return () => {
-      document.body.style.overflow = '';
-    };
   }, [isMobileMenuOpen]);
+
+  const scrollToSection = (id: string) => {
+    setIsMobileMenuOpen(false);
+    const element = document.getElementById(id);
+    if (element) {
+      const offsetTop = element.offsetTop - 80;
+      window.scrollTo({
+        top: offsetTop,
+        behavior: 'smooth',
+      });
+    }
+  };
 
   return (
     <>
+      {/* Sticky Header Navbar Container */}
       <nav
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-white/85 dark:bg-black/85 backdrop-blur-md ${
           isScrolled ? 'hairline-b py-4' : 'py-6'
         }`}
       >
         <div className="max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16 flex justify-between items-center relative">
-          {/* Logo / Initials */}
+          {/* Logo / Initials with SVG Icon */}
           <button
             onClick={() => scrollToSection('home')}
             className="font-mono text-xl font-extrabold tracking-widest text-black dark:text-white hover:text-accent transition-colors"
