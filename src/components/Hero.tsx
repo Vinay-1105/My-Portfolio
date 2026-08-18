@@ -193,10 +193,6 @@ export const Hero: React.FC = () => {
                 loading="eager"
               />
             </div>
-            {/* Index detail label */}
-            <span className="absolute -top-2.5 -left-2.5 font-mono text-[9px] font-bold bg-accent text-white px-2 py-0.5 tracking-wider">
-              PORTRAIT_01
-            </span>
           </div>
         </div>
 
