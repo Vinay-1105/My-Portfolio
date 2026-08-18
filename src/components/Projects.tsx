@@ -5,6 +5,7 @@ import { ArrowUpRight, X, Clock } from 'lucide-react';
 import editorialImg from '../assets/project_editorial_mockup.png';
 import dataVizImg from '../assets/project_data_viz.png';
 import designSystemImg from '../assets/project_design_system.png';
+import nanoBananaImg from '../assets/project_nano_banana.jpg';
 
 interface Project {
   num: string;
@@ -38,6 +39,20 @@ export const projectsData: Project[] = [
   },
   {
     num: '02',
+    title: 'Nano-Banana',
+    category: 'Interactive Web Experience / Next.js Scrollytelling',
+    description: 'Nano-Banana is an interactive scrollytelling web experience for a premium cold-pressed juice brand. Features high-res frame-by-frame HTML5 Canvas bottle animations, dynamic flavor-matched color themes, and Framer Motion transitions as users scroll.',
+    tags: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Canvas'],
+    image: nanoBananaImg,
+    role: 'Frontend & UI Developer',
+    timeline: '2025',
+    githubUrl: 'https://github.com/Vinay-1105',
+    liveUrl: 'https://nano-banana-lac.vercel.app/',
+    isWip: false,
+    status: 'DEPLOYED & LIVE',
+  },
+  {
+    num: '03',
     title: 'Potato Disease Classification',
     category: 'Convolution Neural Network (CNN), Deep Learning',
     description: 'Built and trained a CNN model in a 5-member team to classify potato leaf images as Healthy, Early Blight, or Late Blight, achieving 90.94% validation accuracy on the PlantVillage dataset.',
@@ -51,7 +66,7 @@ export const projectsData: Project[] = [
     status: 'DEPLOYED & LIVE',
   },
   {
-    num: '03',
+    num: '04',
     title: 'VendyGo',
     category: 'Full-Stack Web Application',
     description: 'VendyGo — Join India’s most advanced vendor ecosystem. Trade surplus inventory, participate in cooperative buying, and connect with thousands of verified vendors across the country.',
