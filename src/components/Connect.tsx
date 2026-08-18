@@ -28,7 +28,7 @@ export const Connect: React.FC = () => {
   return (
     <section
       id="connect"
-      className="relative py-20 md:py-28 w-full px-6 md:px-12 flex flex-col justify-between min-h-[90vh] scroll-mt-24 bg-white dark:bg-black overflow-hidden"
+      className="relative py-20 md:py-28 w-full px-6 md:px-12 lg:px-16 flex flex-col justify-between min-h-[90vh] scroll-mt-24 bg-white dark:bg-black overflow-hidden"
     >
       {/* Structural grid line overlay */}
       <div className="absolute inset-0 pointer-events-none grid-hairlines opacity-10" />
@@ -49,7 +49,7 @@ export const Connect: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="font-display text-5xl sm:text-7xl md:text-[9rem] font-black tracking-tightest leading-[0.88] text-black dark:text-white uppercase select-none"
+          className="font-display text-6xl sm:text-8xl md:text-[10vw] xl:text-[11vw] font-black tracking-tightest leading-[0.85] text-black dark:text-white uppercase select-none"
         >
           LET'S BUILD<br />SOMETHING.
         </motion.h2>
@@ -130,7 +130,6 @@ export const Connect: React.FC = () => {
             © 2026 Vinay Gore — ALL RIGHTS RESERVED.
           </div>
           <div className="flex items-center space-x-8 font-semibold">
-            <span>SWISS EDITORIAL FRAMEWORK</span>
             <button
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="hover:text-accent transition-colors font-bold flex items-center cursor-pointer"

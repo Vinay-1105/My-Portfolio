@@ -60,16 +60,16 @@ export const Skills: React.FC = () => {
   return (
     <section
       id="skills"
-      className="relative py-16 md:py-24 w-full px-6 md:px-12 hairline-b scroll-mt-24 bg-white dark:bg-black"
+      className="relative py-16 md:py-24 w-full px-6 md:px-12 lg:px-16 hairline-b scroll-mt-24 bg-white dark:bg-black"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Left Column - Section Header */}
         <div className="lg:col-span-4 flex flex-col justify-between">
           <div>
-            <div className="font-mono text-xs font-bold text-accent tracking-widest uppercase mb-4">
+            <div className="font-mono text-sm font-extrabold text-accent tracking-widest uppercase mb-4">
               03 / SKILLS
             </div>
-            <h2 className="font-display text-5xl md:text-7xl font-bold uppercase tracking-tightest leading-none text-black dark:text-white">
+            <h2 className="font-display text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
               TECHNICAL<br />CAPACITY
             </h2>
           </div>
@@ -126,10 +126,10 @@ export const Skills: React.FC = () => {
                     <div className="font-sans text-base md:text-lg font-semibold text-black dark:text-white mb-2">
                       {skill.name}
                     </div>
-                    {/* Animated Underline Progress Bar (Flat, thin) */}
-                    <div className="h-[2px] bg-black/5 dark:bg-white/5 w-full relative">
+                    {/* Animated Underline Progress Bar (Rounded gradient) */}
+                    <div className="h-1.5 bg-black/10 dark:bg-white/10 w-full relative rounded-full overflow-hidden">
                       <motion.div
-                        className="absolute h-full bg-accent left-0 top-0"
+                        className="absolute h-full bg-gradient-to-r from-accent via-orange-500 to-amber-500 left-0 top-0 rounded-full shadow-[0_0_12px_rgba(255,90,0,0.4)]"
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.percentage}%` }}
                         viewport={{ once: true }}

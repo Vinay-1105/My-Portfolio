@@ -59,22 +59,7 @@ const projectsData: Project[] = [
 ];
 
 export const Projects: React.FC = () => {
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  // Track velocity of mouse movements to calculate dynamic rotation/swing
-  const xVelocity = useVelocity(mouseX);
-  const rotateVal = useTransform(xVelocity, [-3000, 3000], [-10, 10]);
-
-  // Smooth springs for position lag and rotation dampening
-  const springConfig = { damping: 35, stiffness: 220, mass: 0.6 };
-  const imageX = useSpring(mouseX, springConfig);
-  const imageY = useSpring(mouseY, springConfig);
-  const imageRotate = useSpring(rotateVal, { damping: 20, stiffness: 100 });
 
   // Handle ESC key to close modal & lock body scroll when modal is active
   useEffect(() => {
@@ -97,22 +82,10 @@ export const Projects: React.FC = () => {
     };
   }, [activeProject]);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect();
-      // Calculate coordinates relative to the projects container
-      mouseX.set(e.clientX - rect.left);
-      mouseY.set(e.clientY - rect.top);
-    }
-  };
-
   return (
     <section
       id="projects"
-      ref={containerRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => setHoveredIndex(null)}
-      className="relative py-16 md:py-24 w-full px-6 md:px-12 hairline-b overflow-visible scroll-mt-24 bg-white dark:bg-black"
+      className="relative py-16 md:py-24 w-full px-6 md:px-12 lg:px-16 hairline-b overflow-visible scroll-mt-24 bg-white dark:bg-black"
     >
       {/* Grid line background overlay */}
       <div className="absolute inset-0 pointer-events-none grid-hairlines opacity-10" />
@@ -128,7 +101,7 @@ export const Projects: React.FC = () => {
           </h2>
         </div>
         <div className="font-mono text-xs font-semibold text-black/60 dark:text-white/60 tracking-wider uppercase mt-4 md:mt-0">
-          HOVER ROW TO PREVIEW / CLICK TO EXPAND
+          SELECT PROJECT FOR CASE STUDY
         </div>
       </div>
 
@@ -137,105 +110,87 @@ export const Projects: React.FC = () => {
         {projectsData.map((project, index) => (
           <div
             key={index}
-            onMouseEnter={() => setHoveredIndex(index)}
             onClick={() => setActiveProject(project)}
-            className="project-row border-b border-black/10 dark:border-white/10 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start transition-colors duration-300 relative select-none hover:bg-neutral-50/50 dark:hover:bg-neutral-900/5 cursor-pointer"
+            className="project-row border-b border-black/10 dark:border-white/10 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all duration-500 relative select-none hover:bg-neutral-100/40 dark:hover:bg-neutral-900/30 cursor-pointer group"
           >
             {/* Project Number */}
-            <div className="lg:col-span-1 font-mono text-base md:text-lg font-extrabold text-accent pt-1 md:pt-2">
+            <div className="lg:col-span-1 font-mono text-base md:text-lg font-extrabold text-accent">
               {project.num}
             </div>
 
-            {/* Project Title */}
-            <div className="lg:col-span-5">
-              <h3 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-black dark:text-white uppercase leading-none">
+            {/* Project Title & Category */}
+            <div className="lg:col-span-4 space-y-2">
+              <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-black dark:text-white uppercase leading-tight group-hover:text-accent transition-colors duration-300">
                 {project.title}
               </h3>
-              <span className="inline-block font-mono text-xs md:text-sm font-semibold tracking-wider text-black/60 dark:text-white/60 uppercase mt-3">
+              <span className="inline-block font-mono text-xs md:text-sm font-semibold tracking-wider text-black/60 dark:text-white/60 uppercase">
                 {project.category}
               </span>
+            </div>
 
-              {/* Mobile Inline Image Thumbnail Preview */}
-              <div className="block lg:hidden mt-4 w-full h-48 overflow-hidden border border-black/10 dark:border-white/10 relative">
+            {/* Sleek Browser Window Frame Mockup Preview */}
+            <div className="lg:col-span-4 w-full overflow-hidden rounded-lg border border-black/20 dark:border-white/20 shadow-md group-hover:shadow-2xl group-hover:border-accent/40 transition-all duration-500 bg-neutral-900 flex flex-col">
+              {/* Browser Header Bar */}
+              <div className="bg-neutral-900 border-b border-white/10 px-3 py-2 flex items-center justify-between">
+                {/* Window Control Dots */}
+                <div className="flex items-center space-x-1.5">
+                  <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
+                </div>
+                {/* URL / Address Pill */}
+                <div className="bg-neutral-800/90 text-white/70 font-mono text-[9px] px-3 py-0.5 rounded-full truncate max-w-[170px] text-center border border-white/5">
+                  {project.liveUrl ? project.liveUrl.replace('https://', '').replace('/', '') : 'vinaygore.dev'}
+                </div>
+                <div className="w-6" />
+              </div>
+
+              {/* Browser Screen Canvas */}
+              <div className="relative h-36 sm:h-40 overflow-hidden bg-neutral-950">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover grayscale contrast-125"
+                  className="w-full h-full object-cover grayscale contrast-115 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                   loading="lazy"
                 />
-                <div className="absolute bottom-2 right-2 bg-black/80 text-white font-mono text-xs font-semibold px-2.5 py-1 uppercase tracking-widest">
-                  TAP FOR CASE STUDY
+                <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-500 pointer-events-none" />
+                <div className="absolute bottom-2 right-2 bg-accent text-white font-mono text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest rounded-xs shadow-md">
+                  LIVE WEB APP
                 </div>
               </div>
             </div>
 
-            {/* Project Description */}
-            <div className="lg:col-span-4 font-sans text-sm md:text-base text-black/80 dark:text-white/80 leading-relaxed font-normal pt-1">
-              {project.description}
-            </div>
-
-            {/* Project Tags & CTA */}
-            <div className="lg:col-span-2 flex flex-col items-start lg:items-end justify-between h-full space-y-4 lg:space-y-0 pt-1">
-              <div className="flex flex-wrap gap-2 justify-start lg:justify-end">
-                {project.tags.map((tag, tIndex) => (
-                  <span
-                    key={tIndex}
-                    className="px-2.5 py-1 border border-black/20 dark:border-white/20 text-xs font-mono font-semibold text-black/80 dark:text-white/80 uppercase bg-transparent"
-                  >
-                    {tag}
-                  </span>
-                ))}
+            {/* Project Description, Tags & CTA */}
+            <div className="lg:col-span-3 flex flex-col justify-between h-full space-y-4">
+              <p className="font-sans text-sm md:text-base text-black/80 dark:text-white/80 leading-relaxed font-normal">
+                {project.description}
+              </p>
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag, tIndex) => (
+                    <span
+                      key={tIndex}
+                      className="px-3 py-1 bg-neutral-100 dark:bg-neutral-900/80 border border-black/10 dark:border-white/10 text-xs font-mono font-semibold text-black/85 dark:text-white/85 uppercase rounded-sm"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveProject(project);
+                  }}
+                  className="flex items-center text-accent text-sm font-mono uppercase font-bold tracking-widest hover:underline cursor-pointer group-hover:translate-x-1 transition-transform"
+                  data-cursor="view"
+                >
+                  CASE STUDY <ArrowUpRight size={16} className="ml-1.5 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </button>
               </div>
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setActiveProject(project);
-                }}
-                className="flex items-center text-accent text-sm font-mono uppercase font-bold tracking-widest mt-4 hover:underline cursor-pointer"
-                data-cursor="view"
-              >
-                CASE STUDY <ArrowUpRight size={16} className="ml-1.5" />
-              </button>
             </div>
           </div>
         ))}
       </div>
-
-      {/* Floating Image Follower - Shared single instance */}
-      <AnimatePresence>
-        {hoveredIndex !== null && !activeProject && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.8 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="absolute pointer-events-none z-30 hidden lg:block overflow-hidden border border-black/15 dark:border-white/15 shadow-2xl"
-            style={{
-              left: 0,
-              top: 0,
-              x: imageX,
-              y: imageY,
-              rotate: imageRotate,
-              marginLeft: -190, // offset half of 380px width
-              marginTop: -120,  // offset half of 240px height
-              width: '380px',
-              height: '240px',
-            }}
-          >
-            <motion.img
-              src={projectsData[hoveredIndex].image}
-              alt="Project preview"
-              className="w-full h-full object-cover grayscale contrast-125"
-              initial={{ scale: 1.15 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.4 }}
-              loading="lazy"
-            />
-            {/* Glassmorphic overlay */}
-            <div className="absolute inset-0 bg-black/5 dark:bg-white/5 pointer-events-none mix-blend-overlay" />
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Dynamic Typography Detail Modal */}
       <AnimatePresence>
@@ -329,14 +284,29 @@ export const Projects: React.FC = () => {
                 </div>
               </div>
 
-              {/* Right Column: Full Mockup Image Display */}
-              <div className="lg:col-span-6 border border-black/10 dark:border-white/10 overflow-hidden shadow-2xl relative">
-                <img
-                  src={activeProject.image}
-                  alt={activeProject.title}
-                  className="w-full h-auto object-cover grayscale contrast-115 hover:grayscale-0 transition-all duration-700"
-                  loading="lazy"
-                />
+              {/* Right Column: Sleek Browser Frame Window Display */}
+              <div className="lg:col-span-6 border border-black/20 dark:border-white/20 rounded-lg overflow-hidden shadow-2xl bg-neutral-900 flex flex-col">
+                {/* Browser Header Bar */}
+                <div className="bg-neutral-900 border-b border-white/10 px-4 py-2.5 flex items-center justify-between">
+                  <div className="flex items-center space-x-2">
+                    <div className="w-3 h-3 rounded-full bg-rose-500" />
+                    <div className="w-3 h-3 rounded-full bg-amber-500" />
+                    <div className="w-3 h-3 rounded-full bg-emerald-500" />
+                  </div>
+                  <div className="bg-neutral-800 text-white/80 font-mono text-xs px-4 py-1 rounded-full truncate max-w-[240px] text-center border border-white/10">
+                    {activeProject.liveUrl || 'https://vinaygore.dev'}
+                  </div>
+                  <div className="w-8" />
+                </div>
+                {/* Screen View */}
+                <div className="relative overflow-hidden bg-neutral-950">
+                  <img
+                    src={activeProject.image}
+                    alt={activeProject.title}
+                    className="w-full h-auto object-cover grayscale contrast-115 hover:grayscale-0 transition-all duration-700"
+                    loading="lazy"
+                  />
+                </div>
               </div>
             </div>
           </motion.div>

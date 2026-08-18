@@ -85,7 +85,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 relative select-none">
+    <div className="min-h-screen bg-neutral-50 dark:bg-[#08080A] text-black dark:text-white transition-colors duration-300 relative select-none bg-grain">
       {/* Intro Page-Load Loader */}
       <AnimatePresence>
         {showLoader && (
@@ -97,7 +97,7 @@ export const App: React.FC = () => {
           >
             {/* Loader top metadata */}
             <div className="flex justify-between items-center text-[9px] tracking-widest uppercase text-white/50">
-              <span>SWISS EDITORIAL SYSTEM V1.0</span>
+              <span>VINAY GORE // PORTFOLIO 2026</span>
               <span>INITIALIZING MODULES...</span>
             </div>
             {/* Loader center counter */}
@@ -106,13 +106,13 @@ export const App: React.FC = () => {
                 {counter.toString().padStart(3, '0')}
               </div>
               <div className="text-[10px] uppercase tracking-widest mt-4 max-w-sm text-white/50 leading-relaxed">
-                [GRID RESOLUTION, CANVAS PARAMETERS, TYPOGRAPHY ENGINE ACTIVE]
+                FULL STACK & CLOUD SYSTEMS ACTIVE
               </div>
             </div>
             {/* Loader bottom metadata */}
             <div className="flex justify-between items-end text-[9px] tracking-widest uppercase border-t border-white/10 pt-6 text-white/50">
               <span>© 2026</span>
-              <span>[V.G] ARCHIVE</span>
+              <span>VINAY GORE PORTFOLIO</span>
             </div>
           </motion.div>
         )}
@@ -124,8 +124,8 @@ export const App: React.FC = () => {
       {/* Global Navbar */}
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-      {/* Main Structural Container with vertical layout guidelines */}
-      <main className="max-w-7xl mx-auto border-l border-r border-black/10 dark:border-white/10 relative z-10">
+      {/* Main Structural Container with wide layout guidelines */}
+      <main className="w-full max-w-[1680px] mx-auto border-l border-r border-black/10 dark:border-white/10 relative z-10">
         <Hero />
         <About />
         <Skills />

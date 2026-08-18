@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon } from 'lucide-react';
+import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
+import resumePdf from '../assets/Vinay_Resume_3.pdf';
 
 interface NavItem {
   label: string;
@@ -90,14 +91,14 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
           isScrolled ? 'hairline-b py-4' : 'py-6'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center relative">
+        <div className="max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16 flex justify-between items-center relative">
           {/* Logo / Initials */}
           <button
             onClick={() => scrollToSection('home')}
             className="font-mono text-xl font-extrabold tracking-widest text-black dark:text-white hover:text-accent transition-colors"
             data-cursor="view"
           >
-            [V.G.]
+            V.G.
           </button>
 
           {/* Desktop Nav Items & Theme Toggle */}
@@ -160,6 +161,17 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                 </>
               )}
             </button>
+
+            {/* Resume Direct Link */}
+            <a
+              href={resumePdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-3 px-3 py-1 bg-accent text-white font-mono text-[10px] font-bold tracking-widest uppercase hover:bg-accent-hover transition-all duration-300 flex items-center space-x-1"
+              data-cursor="view"
+            >
+              <span>RESUME</span> <ArrowUpRight size={12} />
+            </a>
           </div>
 
           {/* Animated Orange Swoosh Arrow (Top-Right Nav Area Accent - display on extra large screens) */}
@@ -218,7 +230,7 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
           >
             {/* Top Row matching navbar layout */}
             <div className="flex justify-between items-center py-6">
-              <span className="font-mono text-lg font-bold tracking-widest">[A.G.]</span>
+              <span className="font-mono text-lg font-bold tracking-widest">V.G.</span>
               <div className="flex items-center space-x-4">
                 <button
                   onClick={toggleTheme}

@@ -13,7 +13,7 @@ export const About: React.FC = () => {
   return (
     <section
       id="about"
-      className="relative py-16 md:py-24 w-full px-6 md:px-12 hairline-b scroll-mt-24 bg-white dark:bg-black"
+      className="relative py-16 md:py-24 w-full px-6 md:px-12 lg:px-16 hairline-b scroll-mt-24 bg-white dark:bg-black"
     >
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
         {/* Left Column: Numbered Header */}
@@ -27,7 +27,7 @@ export const About: React.FC = () => {
             </h2>
           </div>
           <div className="hidden lg:block font-mono text-xs font-semibold text-black/60 dark:text-white/60 tracking-widest mt-8 uppercase">
-            SWISS DESIGN / LESS IS MORE
+            FULL-STACK & CLOUD ARCHITECTURE
           </div>
         </div>
 
@@ -85,7 +85,7 @@ export const About: React.FC = () => {
               "Simple things should be simple, complex things should be possible." — Alan Kay
             </blockquote>
             <div className="font-mono text-xs text-accent font-extrabold tracking-widest uppercase">
-              [ GRID SYSTEM : REF_02A // LAYER_02 ]
+              SOFTWARE ARCHITECTURE // AWS CLOUD
             </div>
           </div>
         </div>

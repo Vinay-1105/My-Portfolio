@@ -5,6 +5,7 @@
 @layer base {
   :root {
     --accent: #FF5A00;
+    --accent-glow: rgba(255, 90, 0, 0.35);
   }
 
   html {
@@ -23,8 +24,32 @@
   }
 
   body {
-    @apply transition-colors duration-300;
+    @apply transition-colors duration-300 bg-neutral-50 text-zinc-900 dark:bg-[#08080A] dark:text-zinc-100;
   }
+}
+
+/* Texture & Visual Utility Classes */
+.text-gradient-accent {
+  background: linear-gradient(135deg, #FF6B00 0%, #FF3D00 50%, #FF8A00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glow-accent {
+  box-shadow: 0 0 25px rgba(255, 90, 0, 0.25);
+}
+
+.glow-accent-lg {
+  box-shadow: 0 0 50px rgba(255, 90, 0, 0.35);
+}
+
+.glass-card {
+  @apply bg-white/75 dark:bg-zinc-900/60 backdrop-blur-xl border border-black/10 dark:border-white/10;
+}
+
+/* Grain Overlay Effect */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
 }
 
 /* Custom Cursor Styles */
@@ -40,6 +65,7 @@
   z-index: 9999;
   transform: translate(-50%, -50%);
   transition: width 0.2s, height 0.2s, background-color 0.2s;
+  box-shadow: 0 0 12px var(--accent);
 }
 
 .custom-cursor-follower {
@@ -48,7 +74,7 @@
   left: 0;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--accent);
+  border: 1.5px solid var(--accent);
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
@@ -62,6 +88,7 @@
   height: 80px;
   background-color: var(--accent);
   border-color: var(--accent);
+  box-shadow: 0 0 30px var(--accent-glow);
 }
 
 .custom-cursor-follower.hovered::after {
@@ -94,7 +121,7 @@
 /* Hairline Grid Overlay */
 .grid-hairlines {
   background-size: 25% 100%;
-  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
 }
 
 .dark .grid-hairlines {
@@ -115,13 +142,13 @@
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  @apply bg-white dark:bg-black;
+  @apply bg-neutral-100 dark:bg-[#08080A];
 }
 ::-webkit-scrollbar-thumb {
-  @apply bg-black dark:bg-white;
+  @apply bg-neutral-300 dark:bg-zinc-800 rounded-full;
 }
 ::-webkit-scrollbar-thumb:hover {
   @apply bg-accent dark:bg-accent;
@@ -129,42 +156,42 @@
 
 /* Structured Dividers */
 .hairline-b {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
 }
 .hairline-t {
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 .hairline-l {
-  border-left: 1px solid rgba(0, 0, 0, 0.1);
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
 }
 .hairline-r {
-  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
 }
 
 .dark .hairline-b {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .dark .hairline-t {
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .dark .hairline-l {
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
 }
 .dark .hairline-r {
-  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Background Watermark Layout Detail */
 .watermark-text {
   font-family: 'Space Mono', monospace;
   font-weight: 700;
-  color: rgba(0, 0, 0, 0.03);
+  color: rgba(0, 0, 0, 0.04);
   pointer-events: none;
   user-select: none;
   letter-spacing: -0.02em;
 }
 
 .dark .watermark-text {
-  color: rgba(255, 255, 255, 0.02);
+  color: rgba(255, 255, 255, 0.025);
 }
 

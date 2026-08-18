@@ -72,7 +72,7 @@ export const Certifications: React.FC = () => {
   return (
     <section
       id="certifications"
-      className="relative py-16 md:py-24 w-full px-6 md:px-12 hairline-b scroll-mt-24 bg-white dark:bg-black"
+      className="relative py-16 md:py-24 w-full px-6 md:px-12 lg:px-16 hairline-b scroll-mt-24 bg-white dark:bg-black"
     >
       {/* Structural lines overlay */}
       <div className="absolute inset-0 pointer-events-none grid-hairlines opacity-10" />

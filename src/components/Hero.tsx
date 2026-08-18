@@ -3,6 +3,7 @@ import { motion, useMotionValue, useTransform, animate, useInView } from 'framer
 import { ArrowUpRight } from 'lucide-react';
 import { Magnetic } from './Magnetic';
 import heroImg from '../assets/hero.png';
+import resumePdf from '../assets/Vinay_Resume_3.pdf';
 
 // Count-up helper component using Framer Motion
 const CountUp: React.FC<{ value: number; suffix?: string }> = ({ value, suffix = '' }) => {
@@ -94,8 +95,11 @@ export const Hero: React.FC = () => {
       {/* Structural Hairlines Overlay */}
       <div className="absolute inset-0 pointer-events-none grid-hairlines opacity-30 z-0" />
 
+      {/* Background Radial Glow Aura */}
+      <div className="absolute top-1/4 left-10 w-[500px] h-[500px] bg-accent/10 dark:bg-accent/15 rounded-full blur-[140px] pointer-events-none z-0" />
+
       {/* Top Banner Row */}
-      <div className="relative z-10 w-full px-6 md:px-12 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-6 hairline-b">
+      <div className="relative z-10 w-full px-6 md:px-12 lg:px-16 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 py-6 hairline-b">
         <div className="flex items-center bg-accent text-white px-3.5 py-1.5 font-mono text-xs md:text-sm font-bold tracking-widest uppercase">
           <span className="flex h-2.5 w-2.5 relative mr-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
@@ -109,12 +113,12 @@ export const Hero: React.FC = () => {
       </div>
 
       {/* Main Massive Title Area */}
-      <div className="relative z-10 w-full px-6 md:px-12 py-12 flex-grow flex items-center">
+      <div className="relative z-10 w-full px-6 md:px-12 lg:px-16 py-12 md:py-16 flex-grow flex items-center">
         <motion.h1
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="w-full font-display text-[12vw] sm:text-7xl md:text-8xl lg:text-[9rem] font-black tracking-tightest leading-[0.82] text-black dark:text-white uppercase select-none text-left"
+          className="w-full font-display text-[12vw] sm:text-[10vw] lg:text-[9.5rem] xl:text-[10.5rem] font-black tracking-tightest leading-[0.82] text-black dark:text-white uppercase select-none text-left"
         >
           {nameLetters.map((char, index) => (
             <span
@@ -158,6 +162,17 @@ export const Hero: React.FC = () => {
               >
                 VIEW PROJECTS
               </button>
+            </Magnetic>
+            <Magnetic>
+              <a
+                href={resumePdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-7 py-3.5 border border-black/20 dark:border-white/20 text-black/80 dark:text-white/80 font-mono text-xs md:text-sm uppercase tracking-wider font-bold transition-colors hover:border-accent hover:text-accent cursor-pointer flex items-center"
+                data-cursor="view"
+              >
+                RESUME <ArrowUpRight size={16} className="ml-1" />
+              </a>
             </Magnetic>
           </div>
         </div>

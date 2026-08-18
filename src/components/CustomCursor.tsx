@@ -8,7 +8,7 @@ export const CustomCursor: React.FC = () => {
   const cursorX = useMotionValue(-100);
   const cursorY = useMotionValue(-100);
 
-  const springConfig = { damping: 32, stiffness: 180, mass: 0.6 };
+  const springConfig = { damping: 40, stiffness: 140, mass: 0.5 };
   const followerX = useSpring(cursorX, springConfig);
   const followerY = useSpring(cursorY, springConfig);
 
