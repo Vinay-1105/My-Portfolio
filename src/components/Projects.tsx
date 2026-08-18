@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, useMotionValue, useSpring, AnimatePresence, useVelocity, useTransform } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, X, Clock } from 'lucide-react';
 
 import editorialImg from '../assets/project_editorial_mockup.png';
 import dataVizImg from '../assets/project_data_viz.png';
@@ -17,20 +17,24 @@ interface Project {
   timeline?: string;
   liveUrl?: string;
   githubUrl?: string;
+  isWip?: boolean;
+  status?: string;
 }
 
-const projectsData: Project[] = [
+export const projectsData: Project[] = [
   {
     num: '01',
     title: 'ExigentCX',
     category: 'Full Stack Web Application',
     description: 'ExigentCX is a two-sided marketplace that connects companies with fractional CXOs (part-time C-suite executives, like a fractional CFO or CTO), so businesses that do not need or cannot afford a full-time executive can still access that expertise.',
-    tags: ['React.jsx', 'Node.js', 'PostgreSQL', 'Tailwind'],
+    tags: ['React.js', 'Node.js', 'PostgreSQL', 'Tailwind'],
     image: editorialImg,
     role: 'Full-Stack Engineer',
     timeline: '2026',
     githubUrl: 'https://github.com/Vinay-1105',
     liveUrl: 'https://cxo-ten.vercel.app/',
+    isWip: false,
+    status: 'DEPLOYED & LIVE',
   },
   {
     num: '02',
@@ -43,18 +47,21 @@ const projectsData: Project[] = [
     timeline: '2025',
     githubUrl: 'https://github.com/Vinay-1105',
     liveUrl: 'https://potato-plant-disease-classification-model-using-cnn-crzcpqpdew.streamlit.app/',
+    isWip: false,
+    status: 'DEPLOYED & LIVE',
   },
   {
     num: '03',
     title: 'VendyGo',
     category: 'Full-Stack Web Application',
-    description: 'VendyGo - Join India’s most advanced vendor ecosystem. Trade surplus inventory, participate in cooperative buying, and connect with thousands of verified vendors across the country.',
-    tags: ['React.jsx', 'Tailwind CSS', 'Node.js', 'MongoDB', 'Netlify'],
+    description: 'VendyGo — Join India’s most advanced vendor ecosystem. Trade surplus inventory, participate in cooperative buying, and connect with thousands of verified vendors across the country.',
+    tags: ['React.js', 'Tailwind CSS', 'Node.js', 'MongoDB'],
     image: designSystemImg,
     role: 'Lead Full-Stack Engineer',
-    timeline: '2026',
+    timeline: '2026 — IN DEVELOPMENT',
+    isWip: true,
+    status: 'WORK IN PROGRESS',
     githubUrl: 'https://github.com/Vinay-1105',
-    liveUrl: 'https://vendygo.netlify.app/',
   },
 ];
 
@@ -96,7 +103,7 @@ export const Projects: React.FC = () => {
           <div className="font-mono text-sm font-extrabold text-accent tracking-widest uppercase mb-4">
             04 / PROJECTS
           </div>
-          <h2 className="font-display text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
+          <h2 className="font-display text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
             MY<br />WORKS
           </h2>
         </div>
@@ -120,12 +127,22 @@ export const Projects: React.FC = () => {
 
             {/* Project Title & Category */}
             <div className="lg:col-span-4 space-y-2">
-              <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-black dark:text-white uppercase leading-tight group-hover:text-accent transition-colors duration-300">
-                {project.title}
-              </h3>
-              <span className="inline-block font-mono text-xs md:text-sm font-semibold tracking-wider text-black/60 dark:text-white/60 uppercase">
-                {project.category}
-              </span>
+              <div className="flex items-center space-x-3">
+                <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-black dark:text-white uppercase leading-tight group-hover:text-accent transition-colors duration-300">
+                  {project.title}
+                </h3>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs md:text-sm font-semibold tracking-wider text-black/60 dark:text-white/60 uppercase">
+                  {project.category}
+                </span>
+                {project.isWip && (
+                  <span className="px-2 py-0.5 bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono text-[10px] font-bold tracking-wider uppercase rounded-xs inline-flex items-center space-x-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse" />
+                    <span>WORK IN PROGRESS</span>
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Sleek Browser Window Frame Mockup Preview */}
@@ -139,8 +156,15 @@ export const Projects: React.FC = () => {
                   <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
                 </div>
                 {/* URL / Address Pill */}
-                <div className="bg-neutral-800/90 text-white/70 font-mono text-[9px] px-3 py-0.5 rounded-full truncate max-w-[170px] text-center border border-white/5">
-                  {project.liveUrl ? project.liveUrl.replace('https://', '').replace('/', '') : 'vinaygore.dev'}
+                <div className="bg-neutral-800/90 text-white/70 font-mono text-[9px] px-3 py-0.5 rounded-full truncate max-w-[190px] text-center border border-white/5 flex items-center justify-center space-x-1.5">
+                  {project.isWip ? (
+                    <>
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                      <span>vendygo.dev [WIP]</span>
+                    </>
+                  ) : (
+                    <span>{project.liveUrl ? project.liveUrl.replace('https://', '').replace('/', '') : 'vinaygore.dev'}</span>
+                  )}
                 </div>
                 <div className="w-6" />
               </div>
@@ -154,9 +178,16 @@ export const Projects: React.FC = () => {
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-black/15 group-hover:bg-transparent transition-colors duration-500 pointer-events-none" />
-                <div className="absolute bottom-2 right-2 bg-accent text-white font-mono text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest rounded-xs shadow-md">
-                  LIVE WEB APP
-                </div>
+                {project.isWip ? (
+                  <div className="absolute bottom-2 right-2 bg-amber-500 text-black font-mono text-[9px] font-extrabold px-2 py-0.5 uppercase tracking-widest rounded-xs shadow-md flex items-center space-x-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-black animate-ping inline-block" />
+                    <span>WORK IN PROGRESS</span>
+                  </div>
+                ) : (
+                  <div className="absolute bottom-2 right-2 bg-accent text-white font-mono text-[9px] font-bold px-2 py-0.5 uppercase tracking-widest rounded-xs shadow-md">
+                    LIVE WEB APP
+                  </div>
+                )}
               </div>
             </div>
 
@@ -206,7 +237,7 @@ export const Projects: React.FC = () => {
             {/* Grid line background overlay inside modal */}
             <div className="fixed inset-0 pointer-events-none grid-hairlines opacity-10 z-0" />
 
-            {/* Sticky / Fixed Close button */}
+            {/* Fixed Close button */}
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -227,10 +258,12 @@ export const Projects: React.FC = () => {
               {/* Left Column: Typography Layout & details */}
               <div className="lg:col-span-6 space-y-6 text-left">
                 <div>
-                  <span className="font-mono text-sm font-extrabold text-accent tracking-widest uppercase">
-                    PROJECT {activeProject.num} / {activeProject.category}
-                  </span>
-                  <h3 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tightest leading-none text-black dark:text-white mt-3">
+                  <div className="flex items-center space-x-3 mb-2">
+                    <span className="font-mono text-sm font-extrabold text-accent tracking-widest uppercase">
+                      PROJECT {activeProject.num} / {activeProject.category}
+                    </span>
+                  </div>
+                  <h3 className="font-display text-4xl sm:text-6xl md:text-7xl font-bold uppercase tracking-tightest leading-none text-black dark:text-white mt-1">
                     {activeProject.title}
                   </h3>
                 </div>
@@ -253,6 +286,19 @@ export const Projects: React.FC = () => {
                     </span>
                   </div>
                   <div className="grid grid-cols-3 font-mono text-xs md:text-sm tracking-wider text-black/65 dark:text-white/65">
+                    <span>STATUS</span>
+                    <span className="col-span-2 font-bold uppercase text-sm md:text-base">
+                      {activeProject.isWip ? (
+                        <span className="text-amber-500 font-extrabold flex items-center space-x-1.5">
+                          <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse inline-block" />
+                          <span>IN ACTIVE DEVELOPMENT</span>
+                        </span>
+                      ) : (
+                        <span className="text-emerald-500 font-extrabold">DEPLOYED & LIVE</span>
+                      )}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-3 font-mono text-xs md:text-sm tracking-wider text-black/65 dark:text-white/65">
                     <span>TECHNOLOGIES</span>
                     <span className="col-span-2 text-black dark:text-white font-bold flex flex-wrap gap-2 mt-1">
                       {activeProject.tags.map((tag, i) => (
@@ -264,23 +310,33 @@ export const Projects: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex space-x-4 pt-2">
-                  <a
-                    href={activeProject.liveUrl || '#'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3.5 bg-accent text-white font-mono text-sm uppercase tracking-widest font-bold hover:bg-accent-hover transition-colors inline-flex items-center"
-                  >
-                    LIVE DEMO <ArrowUpRight size={16} className="ml-1.5" />
-                  </a>
-                  <a
-                    href={activeProject.githubUrl || 'https://github.com/Vinay-1105'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-3.5 border border-black dark:border-white text-black dark:text-white font-mono text-sm uppercase tracking-widest font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors inline-flex items-center"
-                  >
-                    SOURCE CODE <ArrowUpRight size={16} className="ml-1.5" />
-                  </a>
+                <div className="flex flex-wrap gap-4 pt-2">
+                  {activeProject.isWip || !activeProject.liveUrl ? (
+                    <div className="px-5 py-3.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono text-xs md:text-sm uppercase tracking-widest font-extrabold flex items-center space-x-2 rounded-xs">
+                      <Clock size={16} className="animate-spin text-amber-500" style={{ animationDuration: '4s' }} />
+                      <span>IN DEVELOPMENT — LIVE DEMO COMING SOON</span>
+                    </div>
+                  ) : (
+                    <a
+                      href={activeProject.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-3.5 bg-accent text-white font-mono text-sm uppercase tracking-widest font-bold hover:bg-accent-hover transition-colors inline-flex items-center"
+                    >
+                      LIVE DEMO <ArrowUpRight size={16} className="ml-1.5" />
+                    </a>
+                  )}
+
+                  {activeProject.githubUrl && (
+                    <a
+                      href={activeProject.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-6 py-3.5 border border-black dark:border-white text-black dark:text-white font-mono text-sm uppercase tracking-widest font-bold hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-colors inline-flex items-center"
+                    >
+                      SOURCE CODE <ArrowUpRight size={16} className="ml-1.5" />
+                    </a>
+                  )}
                 </div>
               </div>
 
@@ -293,8 +349,15 @@ export const Projects: React.FC = () => {
                     <div className="w-3 h-3 rounded-full bg-amber-500" />
                     <div className="w-3 h-3 rounded-full bg-emerald-500" />
                   </div>
-                  <div className="bg-neutral-800 text-white/80 font-mono text-xs px-4 py-1 rounded-full truncate max-w-[240px] text-center border border-white/10">
-                    {activeProject.liveUrl || 'https://vinaygore.dev'}
+                  <div className="bg-neutral-800 text-white/80 font-mono text-xs px-4 py-1 rounded-full truncate max-w-[240px] text-center border border-white/10 flex items-center justify-center space-x-1.5">
+                    {activeProject.isWip ? (
+                      <>
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                        <span>vendygo.dev [WIP]</span>
+                      </>
+                    ) : (
+                      <span>{activeProject.liveUrl || 'https://vinaygore.dev'}</span>
+                    )}
                   </div>
                   <div className="w-8" />
                 </div>
@@ -306,6 +369,12 @@ export const Projects: React.FC = () => {
                     className="w-full h-auto object-cover grayscale contrast-115 hover:grayscale-0 transition-all duration-700"
                     loading="lazy"
                   />
+                  {activeProject.isWip && (
+                    <div className="absolute top-3 right-3 bg-amber-500 text-black font-mono text-xs font-extrabold px-3 py-1 uppercase tracking-widest shadow-lg flex items-center space-x-1.5">
+                      <span className="w-2 h-2 rounded-full bg-black animate-ping inline-block" />
+                      <span>WORK IN PROGRESS</span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -317,4 +386,3 @@ export const Projects: React.FC = () => {
 };
 
 export default Projects;
-

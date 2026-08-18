@@ -22,7 +22,7 @@ export const About: React.FC = () => {
             <div className="font-mono text-sm font-extrabold text-accent tracking-widest uppercase mb-4">
               02 / ABOUT ME
             </div>
-            <h2 className="font-display text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
+            <h2 className="font-display text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
               THE<br />ESSENCE
             </h2>
           </div>
@@ -84,9 +84,6 @@ export const About: React.FC = () => {
             <blockquote className="font-mono text-xs md:text-sm text-black/70 dark:text-white/70 max-w-md italic uppercase font-medium">
               "Simple things should be simple, complex things should be possible." — Alan Kay
             </blockquote>
-            <div className="font-mono text-xs text-accent font-extrabold tracking-widest uppercase">
-              SOFTWARE ARCHITECTURE // AWS CLOUD
-            </div>
           </div>
         </div>
       </div>

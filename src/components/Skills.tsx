@@ -9,7 +9,7 @@ interface SkillItem {
 
 const skillsData: SkillItem[] = [
   { category: 'LANGUAGES', name: 'Python, Java, Javascript (ES6+), HTML/CSS', percentage: 90 },
-  { category: 'FRONTEND', name: 'React.jsx, Tailwind CSS, Redux', percentage: 90 },
+  { category: 'FRONTEND', name: 'React.js, Tailwind CSS, Redux', percentage: 90 },
   { category: 'BACKEND', name: 'Node.js, Express.js', percentage: 70 },
   { category: 'DATA/ML', name: 'TensorFlow, Keras, Pandas, NumPy, OpenCV', percentage: 75 },
   { category: 'DATABASES', name: 'PostgreSQL, MongoDB, SQL', percentage: 70 },
@@ -51,7 +51,7 @@ const SkillPercentage: React.FC<{ value: number }> = ({ value }) => {
 export const Skills: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('ALL');
 
-  const categories = ['ALL', 'DEVELOPMENT', 'BACKEND', 'ANIMATION', 'DESIGN', 'WORKFLOW'];
+  const categories = ['ALL', 'LANGUAGES', 'FRONTEND', 'BACKEND', 'DATA/ML', 'DATABASES', 'DESIGN', 'CLOUD & TOOLS'];
 
   const filteredSkills = activeCategory === 'ALL'
     ? skillsData
@@ -60,34 +60,33 @@ export const Skills: React.FC = () => {
   return (
     <section
       id="skills"
-      className="relative py-16 md:py-24 w-full px-6 md:px-12 lg:px-16 hairline-b scroll-mt-24 bg-white dark:bg-black"
+      className="relative py-16 md:py-24 w-full px-4 sm:px-6 md:px-12 lg:px-16 hairline-b scroll-mt-24 bg-white dark:bg-black"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
         {/* Left Column - Section Header */}
         <div className="lg:col-span-4 flex flex-col justify-between">
           <div>
-            <div className="font-mono text-sm font-extrabold text-accent tracking-widest uppercase mb-4">
+            <div className="font-mono text-xs sm:text-sm font-extrabold text-accent tracking-widest uppercase mb-3 sm:mb-4">
               03 / SKILLS
             </div>
-            <h2 className="font-display text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
+            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
               TECHNICAL<br />CAPACITY
             </h2>
           </div>
           <div className="hidden lg:block font-mono text-[10px] text-black/45 dark:text-white/45 tracking-widest mt-8">
-            01 / INTERFACE OPTIMIZATION
           </div>
         </div>
 
         {/* Right Column - Table & Tag Cloud */}
-        <div className="lg:col-span-8 space-y-10">
+        <div className="lg:col-span-8 space-y-8 md:space-y-10">
           {/* Category Filter Tabs */}
-          <div className="flex flex-wrap gap-2.5 pb-2">
+          <div className="flex flex-wrap gap-2 sm:gap-2.5 pb-2">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3.5 py-2 font-mono text-xs md:text-sm font-bold tracking-widest uppercase transition-all border ${activeCategory === cat
-                  ? 'bg-accent text-white border-accent'
+                className={`px-3 py-1.5 sm:px-3.5 sm:py-2 font-mono text-xs md:text-sm font-bold tracking-wider uppercase transition-all rounded-sm border ${activeCategory === cat
+                  ? 'bg-accent text-white border-accent shadow-sm'
                   : 'border-black/10 dark:border-white/10 text-black/70 dark:text-white/70 hover:border-black dark:hover:border-white hover:text-black dark:hover:text-white'
                   }`}
                 data-cursor="view"
@@ -99,8 +98,8 @@ export const Skills: React.FC = () => {
 
           {/* Skills Table */}
           <div className="border-t border-black/10 dark:border-white/10">
-            {/* Table Header */}
-            <div className="grid grid-cols-12 py-3 px-2 font-mono text-xs text-black/60 dark:text-white/60 tracking-widest uppercase font-bold">
+            {/* Desktop Table Header */}
+            <div className="hidden sm:grid sm:grid-cols-12 py-3 px-2 font-mono text-xs text-black/60 dark:text-white/60 tracking-widest uppercase font-bold">
               <div className="col-span-3">CATEGORY</div>
               <div className="col-span-6">SKILL / PLATFORM</div>
               <div className="col-span-3 text-right">PROFICIENCY</div>
@@ -111,36 +110,42 @@ export const Skills: React.FC = () => {
               {filteredSkills.map((skill, index) => (
                 <div
                   key={`${skill.name}-${index}`}
-                  className="grid grid-cols-12 items-center py-6 px-2 border-t border-black/10 dark:border-white/10 group relative overflow-hidden transition-colors"
+                  className="py-5 sm:py-6 px-2 border-t border-black/10 dark:border-white/10 group relative overflow-hidden transition-colors"
                 >
                   {/* Hover background highlight */}
                   <div className="absolute inset-0 bg-neutral-50/50 dark:bg-neutral-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none -z-10" />
 
-                  {/* Category */}
-                  <div className="col-span-3 font-mono text-sm font-semibold text-black/70 dark:text-white/70">
-                    {skill.category}
-                  </div>
-
-                  {/* Skill Name & Underline Progress */}
-                  <div className="col-span-6 pr-4">
-                    <div className="font-sans text-base md:text-lg font-semibold text-black dark:text-white mb-2">
-                      {skill.name}
+                  {/* Responsive Grid/Flex Layout */}
+                  <div className="flex flex-col sm:grid sm:grid-cols-12 sm:items-center gap-2 sm:gap-0">
+                    {/* Category & Mobile Percentage Header */}
+                    <div className="flex justify-between items-center sm:block sm:col-span-3 font-mono text-xs sm:text-sm font-semibold text-accent sm:text-black/70 sm:dark:text-white/70">
+                      <span>{skill.category}</span>
+                      <span className="sm:hidden font-mono text-lg font-bold text-black dark:text-white">
+                        <SkillPercentage value={skill.percentage} />
+                      </span>
                     </div>
-                    {/* Animated Underline Progress Bar (Rounded gradient) */}
-                    <div className="h-1.5 bg-black/10 dark:bg-white/10 w-full relative rounded-full overflow-hidden">
-                      <motion.div
-                        className="absolute h-full bg-gradient-to-r from-accent via-orange-500 to-amber-500 left-0 top-0 rounded-full shadow-[0_0_12px_rgba(255,90,0,0.4)]"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.percentage}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: index * 0.05 }}
-                      />
-                    </div>
-                  </div>
 
-                  {/* Dynamic Percentage */}
-                  <div className="col-span-3 text-right font-mono text-xl md:text-2xl font-bold text-black dark:text-white">
-                    <SkillPercentage value={skill.percentage} />
+                    {/* Skill Name & Underline Progress */}
+                    <div className="sm:col-span-6 sm:pr-4">
+                      <div className="font-sans text-base sm:text-lg font-semibold text-black dark:text-white mb-2">
+                        {skill.name}
+                      </div>
+                      {/* Animated Underline Progress Bar */}
+                      <div className="h-1.5 bg-black/10 dark:bg-white/10 w-full relative rounded-full overflow-hidden">
+                        <motion.div
+                          className="absolute h-full bg-gradient-to-r from-accent via-orange-500 to-amber-500 left-0 top-0 rounded-full shadow-[0_0_12px_rgba(255,90,0,0.4)]"
+                          initial={{ width: 0 }}
+                          whileInView={{ width: `${skill.percentage}%` }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 1.5, ease: [0.16, 1, 0.3, 1], delay: index * 0.05 }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* Desktop Percentage */}
+                    <div className="hidden sm:block sm:col-span-3 text-right font-mono text-xl md:text-2xl font-bold text-black dark:text-white">
+                      <SkillPercentage value={skill.percentage} />
+                    </div>
                   </div>
                 </div>
               ))}
@@ -152,7 +157,7 @@ export const Skills: React.FC = () => {
             <h4 className="font-mono text-xs md:text-sm font-bold tracking-widest text-black/70 dark:text-white/70 uppercase mb-4">
               ADDITIONAL TECHNOLOGIES & CONCEPTS
             </h4>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2 sm:gap-2.5">
               {secondaryTags.map((tag, index) => (
                 <motion.span
                   key={index}
@@ -160,7 +165,7 @@ export const Skills: React.FC = () => {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.03 }}
-                  className="px-3.5 py-1.5 border border-black/15 dark:border-white/15 text-xs md:text-sm font-mono font-medium text-black/80 dark:text-white/80 uppercase bg-transparent"
+                  className="px-3 py-1.5 border border-black/15 dark:border-white/15 text-xs md:text-sm font-mono font-medium text-black/80 dark:text-white/80 uppercase bg-transparent rounded-sm"
                 >
                   {tag}
                 </motion.span>

@@ -5,7 +5,9 @@ import { Magnetic } from './Magnetic';
 import heroImg from '../assets/hero.png';
 import resumePdf from '../assets/Vinay_Resume_3.pdf';
 
-// Count-up helper component using Framer Motion
+const YEARS_ACTIVE = 2;
+const COMPLETED_PROJECTS = 6;
+
 const CountUp: React.FC<{ value: number; suffix?: string }> = ({ value, suffix = '' }) => {
   const count = useMotionValue(0);
   const rounded = useTransform(count, (latest) => Math.round(latest));
@@ -30,7 +32,7 @@ const CountUp: React.FC<{ value: number; suffix?: string }> = ({ value, suffix =
   return <span ref={ref}>{displayValue}{suffix}</span>;
 };
 
-const ROLES = ['[FULL-STACK ENGINEER]', '[CLOUD ARCHITECT]', '[ML DEVELOPER]'];
+const ROLES = ['FULL-STACK ENGINEER', 'CLOUD ARCHITECT', 'ML DEVELOPER'];
 const TYPING_SPEED = 100;
 const DELETING_SPEED = 50;
 const PAUSE_DURATION = 1500;
@@ -204,7 +206,7 @@ export const Hero: React.FC = () => {
             01 / YEARS ACTIVE
           </div>
           <div className="font-mono text-4xl md:text-5xl lg:text-6xl font-extrabold text-black dark:text-white">
-            <CountUp value={5} suffix="+" />
+            <CountUp value={YEARS_ACTIVE} suffix="+" />
           </div>
           <p className="font-sans text-xs text-black/65 dark:text-white/65 mt-2 uppercase tracking-wide leading-relaxed font-medium">
             Designing & developing software systems.
@@ -217,7 +219,7 @@ export const Hero: React.FC = () => {
             02 / COMPLETED PROJECTS
           </div>
           <div className="font-mono text-4xl md:text-5xl lg:text-6xl font-extrabold text-black dark:text-white">
-            <CountUp value={20} suffix="+" />
+            <CountUp value={COMPLETED_PROJECTS} suffix="+" />
           </div>
           <p className="font-sans text-xs text-black/65 dark:text-white/65 mt-2 uppercase tracking-wide leading-relaxed font-medium">
             Delivering clean code & full-stack web applications.

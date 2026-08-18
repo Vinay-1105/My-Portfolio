@@ -81,14 +81,14 @@ export const Certifications: React.FC = () => {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 relative z-10">
         <div>
           <div className="font-mono text-sm font-extrabold text-accent tracking-widest uppercase mb-4">
-            05 / CREDENTIALS
+            05 / CERTIFICATIONS
           </div>
-          <h2 className="font-display text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
+          <h2 className="font-display text-4xl sm:text-6xl md:text-8xl font-black uppercase tracking-tightest leading-none text-black dark:text-white">
             CERTIFICATIONS
           </h2>
         </div>
         <div className="font-mono text-xs font-semibold text-black/60 dark:text-white/60 tracking-wider uppercase mt-4 md:mt-0">
-          CLICK CARD TO VIEW DIGITAL VERIFICATION
+          CLICK TO VIEW
         </div>
       </div>
 
@@ -174,7 +174,7 @@ export const Certifications: React.FC = () => {
               {/* Certificate Number & Date */}
               <div className="flex justify-between items-center border-b border-black/10 dark:border-white/10 pb-4 mb-6">
                 <span className="font-mono text-sm font-extrabold text-accent">
-                  CREDENTIAL {verifiedCert.num}
+                  CERTIFICATE {verifiedCert.num}
                 </span>
                 <span className="font-mono text-xs font-bold text-black/60 dark:text-white/60 uppercase tracking-widest">
                   ISSUED: {verifiedCert.date}
@@ -213,7 +213,7 @@ export const Certifications: React.FC = () => {
                   onClick={() => setVerifiedCert(null)}
                   className="w-full py-3.5 bg-black dark:bg-white text-white dark:text-black font-mono text-xs md:text-sm font-bold tracking-widest uppercase hover:bg-accent dark:hover:bg-accent dark:hover:text-white transition-colors cursor-pointer flex items-center justify-center"
                 >
-                  CLOSE CREDENTIAL VIEW
+                  CLOSE
                 </button>
               </div>
             </motion.div>
