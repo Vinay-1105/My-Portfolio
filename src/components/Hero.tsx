@@ -3,7 +3,7 @@ import { motion, useMotionValue, useTransform, animate, useInView } from 'framer
 import { ArrowUpRight } from 'lucide-react';
 import { Magnetic } from './Magnetic';
 import heroImg from '../assets/hero.png';
-import resumePdf from '../assets/Vinay_Resume_3.pdf';
+import resumePdf from '../assets/Latest_Resume.pdf';
 
 const YEARS_ACTIVE = 2;
 const COMPLETED_PROJECTS = 6;

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
-import resumePdf from '../assets/Vinay_Resume_3.pdf';
+import resumePdf from '../assets/Latest_Resume.pdf';
 
 interface NavItem {
   label: string;
@@ -78,11 +78,10 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
     <>
       {/* Sticky Header Navbar Container */}
       <nav
-        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
-          isScrolled
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled
             ? 'py-3.5 bg-white/90 dark:bg-[#08080A]/90 backdrop-blur-xl border-b border-black/10 dark:border-white/10 shadow-sm'
             : 'py-5 bg-white/70 dark:bg-[#08080A]/70 backdrop-blur-md'
-        }`}
+          }`}
       >
         <div className="max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16 flex justify-between items-center relative">
           {/* Logo / Initials */}
@@ -120,9 +119,8 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                     )}
                   </AnimatePresence>
                   <span
-                    className={`mr-2 text-xs font-mono font-bold ${
-                      isActive ? 'text-accent' : 'text-black/40 dark:text-white/40 group-hover:text-accent/80'
-                    }`}
+                    className={`mr-2 text-xs font-mono font-bold ${isActive ? 'text-accent' : 'text-black/40 dark:text-white/40 group-hover:text-accent/80'
+                      }`}
                   >
                     {item.num}
                   </span>
@@ -130,9 +128,8 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
 
                   {/* Underline on Hover / Active */}
                   <span
-                    className={`absolute bottom-0 left-0 h-[2px] bg-accent transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                    }`}
+                    className={`absolute bottom-0 left-0 h-[2px] bg-accent transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                      }`}
                   />
                 </button>
               );
@@ -275,9 +272,8 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                       <span className="relative">
                         {item.label}
                         <span
-                          className={`absolute bottom-1 left-0 h-[3px] bg-accent transition-all duration-300 ${
-                            isActive ? 'w-full' : 'w-0 group-hover:w-full'
-                          }`}
+                          className={`absolute bottom-1 left-0 h-[3px] bg-accent transition-all duration-300 ${isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                            }`}
                         />
                       </span>
                     </button>
