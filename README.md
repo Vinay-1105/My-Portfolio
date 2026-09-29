@@ -8,7 +8,7 @@ A minimal, high-performance portfolio website built with **React**, **TypeScript
 
 ### Live Portfolio
 
- **[Explore Live Portfolio](https://github.com/Vinay-1105/My-Portfolio)**
+ **[Portfolio is Live](https://github.com/Vinay-1105/My-Portfolio)**
 
 ---
 
