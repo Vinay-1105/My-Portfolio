@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
-import resumePdf from '../assets/Latest_Resume.pdf';
+import resumePdf from '../assets/Resume_Vinay_Gore.pdf';
 
 interface NavItem {
   label: string;
@@ -79,8 +79,8 @@ export const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
       {/* Sticky Header Navbar Container */}
       <nav
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled
-            ? 'py-3.5 bg-white/90 dark:bg-[#08080A]/90 backdrop-blur-xl border-b border-black/10 dark:border-white/10 shadow-sm'
-            : 'py-5 bg-white/70 dark:bg-[#08080A]/70 backdrop-blur-md'
+          ? 'py-3.5 bg-white/90 dark:bg-[#08080A]/90 backdrop-blur-xl border-b border-black/10 dark:border-white/10 shadow-sm'
+          : 'py-5 bg-white/70 dark:bg-[#08080A]/70 backdrop-blur-md'
           }`}
       >
         <div className="max-w-[1680px] mx-auto px-6 md:px-12 lg:px-16 flex justify-between items-center relative">
