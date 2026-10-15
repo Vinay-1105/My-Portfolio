@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Sun, Moon, ArrowUpRight } from 'lucide-react';
-import resumePdf from '../assets/Resume_Vinay_Gore.pdf';
+import resumePdf from '../assets/Resume_Updated.pdf';
 
 interface NavItem {
   label: string;
